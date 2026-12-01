@@ -7,6 +7,9 @@
 ```
 index.html          главная
 article.html        страница материала (article.html?id=...)
+about.html          о проекте
+contacts.html       контакты редакции
+privacy.html        политика конфиденциальности
 data/
   news.js           свежие новости (самая новая — первой)
   archive.js        старые новости (переносятся из news.js)
@@ -20,6 +23,7 @@ css/
   components.css    бургер-меню, поиск, часы-поп-ап, уведомления, прелоадер
   home.css          слайдер, лента, виджеты
   article.css       страница материала
+  pages.css         страницы «О проекте», «Контакты», «Политика»
   mobile.css        планшеты и телефоны
 js/
   utils.js          иконки, даты, категории
@@ -50,4 +54,4 @@ fonts/              Montserrat и Inter
 
 ## Обновление кода
 
-После правки файлов в `css/` или `js/` поменяйте `VERSION` в `index.html` и `article.html` (и `?v=` у стилей), чтобы браузеры загрузили новую версию.
+После правки файлов в `css/` или `js/` поменяйте `VERSION` в `index.html`, `article.html`, `about.html`, `contacts.html`, `privacy.html` (и `?v=` у стилей), чтобы браузеры загрузили новую версию.

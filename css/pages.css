@@ -1,0 +1,32 @@
+/* ===== Информационные страницы: О проекте, Контакты, Политика ===== */
+.info { padding: 50px 0 20px; }
+.info__in { max-width: 860px; }
+.info .crumbs { display: flex; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.info .crumbs a:hover { color: #fff; }
+.info__kicker { color: var(--red-2); font-family: var(--font-head); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.info__title { font-size: clamp(32px, 5vw, 56px); font-weight: 900; font-style: italic; text-transform: uppercase; margin-top: 8px; }
+.info__title::after { content: ""; display: block; width: 72px; height: 4px; background: var(--grad); border-radius: 4px; margin-top: 20px; }
+.info__body { font-size: 17px; line-height: 1.75; color: rgba(255,255,255,.86); margin-top: 28px; }
+.info__body p + p { margin-top: 1em; }
+.info__lead { font-size: 20px; line-height: 1.55; color: #fff; font-weight: 500; }
+.info__body h2 { font-size: 22px; font-weight: 800; margin: 1.6em 0 .6em; color: #fff; }
+.info__body ul { padding-left: 20px; }
+.info__body li + li { margin-top: .5em; }
+.info__body a { color: var(--red-2); text-decoration: underline; text-underline-offset: 3px; }
+
+.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+.contact-card { display: grid; gap: 6px; padding: 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color .3s, transform .3s var(--ease); }
+.contact-card:hover { border-color: var(--red); transform: translateY(-3px); }
+.contact-card__ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(30,136,255,.15); color: var(--red-2); margin-bottom: 8px; }
+.contact-card__l { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.contact-card__v { font-family: var(--font-head); font-weight: 800; font-size: 20px; word-break: break-all; }
+
+.footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer__legal a:hover { color: #fff; }
+
+@media (max-width: 760px) {
+  .info { padding-top: 28px; }
+  .info__body { font-size: 16px; }
+  .info__lead { font-size: 18px; }
+  .contact-cards { grid-template-columns: 1fr; }
+}

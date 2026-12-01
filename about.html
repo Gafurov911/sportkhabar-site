@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>О проекте — 365 Sport Radar</title>
+  <meta name="description" content="365 Sport Radar (sportkhabar.com) — спортивный портал Таджикистана: новости футбола, ММА, бокса и таджикского спорта.">
+  <meta name="theme-color" content="#061228">
+  <link rel="canonical" href="https://sportkhabar.com/about.html">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <link rel="stylesheet" href="css/fonts.css?v=20261201e">
+  <link rel="stylesheet" href="css/base.css?v=20261201e">
+  <link rel="stylesheet" href="css/animations.css?v=20261201e">
+  <link rel="stylesheet" href="css/header.css?v=20261201e">
+  <link rel="stylesheet" href="css/components.css?v=20261201e">
+  <link rel="stylesheet" href="css/pages.css?v=20261201e">
+  <link rel="stylesheet" href="css/mobile.css?v=20261201e">
+</head>
+<body data-page="info">
+  <div id="site-header"></div>
+
+  <main class="info">
+    <div class="container info__in">
+      <nav class="crumbs"><a href="index.html">Главная</a><span>/</span><span>О проекте</span></nav>
+      <p class="info__kicker">365 Sport Radar · sportkhabar.com</p>
+      <h1 class="info__title">О проекте</h1>
+      <div class="info__body">
+        <p class="info__lead">365 Sport Radar — спортивный новостной портал из Душанбе. Мы рассказываем о главных событиях мирового и таджикского спорта на русском языке: коротко, быстро и по делу.</p>
+
+        <h2>О чём мы пишем</h2>
+        <ul>
+          <li><b>Футбол:</b> английская Премьер-лига, Ла Лига, Лига чемпионов, Лига Европы, сборная и чемпионат Таджикистана.</li>
+          <li><b>ММА:</b> UFC, ACA и другие лиги, выступления таджикских бойцов.</li>
+          <li><b>Бокс:</b> главные бои и титульные поединки.</li>
+          <li><b>Спорт Таджикистана:</b> результаты наших спортсменов на международных турнирах.</li>
+        </ul>
+
+        <h2>Как мы работаем</h2>
+        <p>Материалы обновляются каждый день. Мы публикуем результаты прошедших матчей и турниров, а также анонсы ближайших событий. Каждая новость основана на проверяемых источниках: официальных сайтах лиг и клубов, федераций и крупных спортивных СМИ. Источник указан в конце каждого материала.</p>
+        <p>Время матчей и публикаций на сайте указано по Душанбе (UTC+5).</p>
+
+        <h2>Ошибки и исправления</h2>
+        <p>Если вы заметили неточность, напишите нам — мы проверим и исправим материал. Контакты редакции — на странице <a href="contacts.html">«Контакты»</a>.</p>
+
+        <h2>Важно</h2>
+        <p>365 Sport Radar — информационный ресурс. Мы не принимаем ставки, не проводим азартные игры и не призываем к ним.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (function () {
+      var VERSION = "20261201e";
+      var T = Math.floor(Date.now() / 300000);
+      var data = ["posts", "news", "archive", "events"].map(function (f) { return "data/" + f + ".js?t=" + T; });
+      var code = ["utils", "layout", "clock", "ui"].map(function (f) { return "js/" + f + ".js?v=" + VERSION; });
+      data.concat(code).forEach(function (src) { document.write('<script src="' + src + '"><\/script>'); });
+    })();
+  </script>
+</body>
+</html>

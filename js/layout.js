@@ -138,7 +138,7 @@
     </div>
     <div class="container footer__bottom">
       <span>© ${new Date().getFullYear()} 365 Sport Radar. Все права защищены.</span>
-      <span>Сделано с ❤ в Душанбе</span>
+      <span class="footer__legal"><a href="about.html">О проекте</a><a href="contacts.html">Контакты</a><a href="privacy.html">Политика конфиденциальности</a></span>
     </div>
   </footer>`;
 

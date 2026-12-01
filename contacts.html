@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Контакты — 365 Sport Radar</title>
+  <meta name="description" content="Контакты редакции 365 Sport Radar (sportkhabar.com): email info@sportkhabar.com, Telegram @sportkhabar365.">
+  <meta name="theme-color" content="#061228">
+  <link rel="canonical" href="https://sportkhabar.com/contacts.html">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <link rel="stylesheet" href="css/fonts.css?v=20261201e">
+  <link rel="stylesheet" href="css/base.css?v=20261201e">
+  <link rel="stylesheet" href="css/animations.css?v=20261201e">
+  <link rel="stylesheet" href="css/header.css?v=20261201e">
+  <link rel="stylesheet" href="css/components.css?v=20261201e">
+  <link rel="stylesheet" href="css/pages.css?v=20261201e">
+  <link rel="stylesheet" href="css/mobile.css?v=20261201e">
+</head>
+<body data-page="info">
+  <div id="site-header"></div>
+
+  <main class="info">
+    <div class="container info__in">
+      <nav class="crumbs"><a href="index.html">Главная</a><span>/</span><span>Контакты</span></nav>
+      <p class="info__kicker">Связаться с редакцией</p>
+      <h1 class="info__title">Контакты</h1>
+      <div class="info__body">
+        <p class="info__lead">Новости, исправления, предложения о сотрудничестве и вопросы о сайте — пишите удобным способом, мы отвечаем.</p>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:info@sportkhabar.com">
+          <span class="contact-card__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="contact-card__l">Email</span>
+          <span class="contact-card__v">info@sportkhabar.com</span>
+        </a>
+        <a class="contact-card" href="https://t.me/sportkhabar365" target="_blank" rel="noopener">
+          <span class="contact-card__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></span>
+          <span class="contact-card__l">Telegram</span>
+          <span class="contact-card__v">@sportkhabar365</span>
+        </a>
+      </div>
+      <div class="info__body">
+        <h2>Редакция</h2>
+        <p>365 Sport Radar · sportkhabar.com<br>Душанбе, Таджикистан</p>
+        <p>Время ответа — обычно в течение рабочего дня (UTC+5).</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (function () {
+      var VERSION = "20261201e";
+      var T = Math.floor(Date.now() / 300000);
+      var data = ["posts", "news", "archive", "events"].map(function (f) { return "data/" + f + ".js?t=" + T; });
+      var code = ["utils", "layout", "clock", "ui"].map(function (f) { return "js/" + f + ".js?v=" + VERSION; });
+      data.concat(code).forEach(function (src) { document.write('<script src="' + src + '"><\/script>'); });
+    })();
+  </script>
+</body>
+</html>
