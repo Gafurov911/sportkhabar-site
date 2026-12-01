@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>365 Sport Radar</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#061228">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/article.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="article">
+  <div class="read-progress" id="readProgress"></div>
+  <div id="site-header"></div>
+
+  <!-- Содержимое статьи строится из data/posts.js по ?id=... -->
+  <main id="article"></main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/posts.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/article.js"></script>
+</body>
+</html>

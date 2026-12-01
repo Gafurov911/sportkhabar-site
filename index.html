@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>365 Sport Radar — футбол и ММА Таджикистана и мира</title>
+  <meta name="description" content="365 Sport Radar — спортивный портал Таджикистана: новости футбола и ММА, турниры, статьи и видео.">
+  <meta name="theme-color" content="#061228">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- Стили (папка css/) -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="home">
+
+  <!-- Шапка, меню и всплывающие окна подставляются из js/layout.js -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO-слайдер: посты с hero: true из data/posts.js -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero__box" id="heroBox"></div>
+      </div>
+    </section>
+
+    <!-- Лента блоков посередине: все посты из data/posts.js -->
+    <section class="section" id="feed">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title"><span id="feedTitle">Лента</span> <span class="section__count" id="feedCount"></span></h2>
+          <div class="filters" id="filters" role="tablist" aria-label="Фильтр ленты"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="grid__more" id="gridMore" hidden><button class="btn btn--ghost" id="moreBtn">Показать ещё</button></div>
+      </div>
+    </section>
+
+    <!-- Нижние виджеты -->
+    <section class="section">
+      <div class="container widgets">
+        <div class="panel reveal">
+          <div class="panel__title">Самое читаемое <small>за сутки</small></div>
+          <ol class="top-list" id="topList"></ol>
+        </div>
+        <div class="panel reveal" style="--d:.1s">
+          <div class="panel__title">Ближайшие события <small>до начала</small></div>
+          <ul class="events" id="events"></ul>
+        </div>
+        <div class="panel panel--cta reveal" style="--d:.2s">
+          <span class="orb"></span>
+          <div>
+            <h3>Вся игра<br>в одном письме</h3>
+            <p>Подпишитесь — и каждое утро получайте главное из мира футбола и ММА.</p>
+          </div>
+          <button class="btn btn--red" data-open="subscribe">Подписаться бесплатно</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Данные и скрипты (папки data/ и js/) -->
+  <script src="data/posts.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
