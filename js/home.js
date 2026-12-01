@@ -63,21 +63,32 @@
       if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
       sx = null;
     });
-    // параллакс слайда за мышью
-    box.addEventListener("mousemove", e => {
-      const r = box.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      const img = $(".slide.is-active .slide__img", box);
-      if (img) img.style.transform = `translate(${x * -18}px, ${y * -12}px)`;
-    });
+    fitTitles();
+    addEventListener("resize", fitTitles);
+    document.fonts && document.fonts.ready.then(fitTitles);
     go(0);
+  }
+
+  // Длинный заголовок автоматически уменьшается, чтобы влезть в 3 строки,
+  // а плашка с категорией и временем всегда остаётся на своём месте.
+  function fitTitles() {
+    $$(".slide__title", box).forEach(t => {
+      t.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(t).fontSize);
+      while (size > 18) {
+        t.style.fontSize = size + "px";
+        // 24px — полоска под заголовком (::after)
+        if (Math.round((t.scrollHeight - 24) / (size * 1.05)) <= 3) break;
+        size -= 2;
+      }
+    });
   }
 
   function stop() { clearTimeout(timer); }
   function go(i) {
     const n = heroPosts.length;
     cur = (i + n) % n;
-    $$(".slide", box).forEach((s, k) => { s.classList.toggle("is-active", k === cur); s.setAttribute("aria-hidden", k !== cur); s.querySelector(".slide__img").style.transform = ""; });
+    $$(".slide", box).forEach((s, k) => { s.classList.toggle("is-active", k === cur); s.setAttribute("aria-hidden", k !== cur); });
     $$("[data-go]", box).forEach(b => {
       const on = +b.dataset.go === cur;
       b.classList.remove("is-active");
@@ -104,7 +115,7 @@
         <div class="card__body">
           <h3 class="card__title">${esc(p.title)}</h3>
           ${wide ? `<p class="card__lead">${esc(p.lead)}</p>` : ""}
-          <div class="card__meta"><span>${ST.timeAgo(p.date)}</span><span class="hide-sm">${I.eye} ${ST.views(p)}</span><span>${I.book} ${ST.readTime(p)} мин</span></div>
+          <div class="card__meta"><span>${ST.timeAgo(p.date)}</span><span>${I.book} ${ST.readTime(p)} мин</span></div>
         </div>
         <span class="card__bar"></span>
       </a>`;
@@ -157,16 +168,29 @@
   $("#moreBtn").addEventListener("click", () => { shown += PAGE_SIZE; renderGrid(); });
 
   /* ---------- виджеты ---------- */
+  // «Главное» — 5 самых свежих материалов.
+  // «Ближайшие матчи» — футбол, «Октагон и ринг» — UFC, ММА и бокс (из data/events.js).
   function renderWidgets() {
-    const parseV = p => parseFloat(ST.views(p).replace(",", ".")) * (ST.views(p).includes("K") ? 1000 : 1);
-    const top = POSTS.slice().sort((a, b) => parseV(b) - parseV(a)).slice(0, 5);
-    $("#topList").innerHTML = top.map((p, i) => `<li><a href="${ST.postUrl(p)}"><span class="top-list__n">${i + 1}</span><span><span class="top-list__t">${esc(p.title)}</span><span class="top-list__m">${CATS[p.category].label} · ${I.eye} ${ST.views(p)}</span></span></a></li>`).join("");
+    const top = POSTS.slice().sort((a, b) => ST.parseDate(b.date) - ST.parseDate(a.date)).slice(0, 5);
+    $("#topList").innerHTML = top.map((p, i) => `<li><a href="${ST.postUrl(p)}"><span class="top-list__n">${i + 1}</span><span><span class="top-list__t">${esc(p.title)}</span><span class="top-list__m">${CATS[p.category].label} · ${ST.timeAgo(p.date)}</span></span></a></li>`).join("");
 
     const ev = ST.events || [];
-    const evs = ev.slice(0, 6);
-    $("#events").innerHTML = evs.length ? evs.map((e, i) => `<li><span class="events__ico events__ico--${e.category}">${e.category === "mma" ? "MMA" : "FB"}</span><span><span class="events__t">${esc(e.title)}</span><br><span class="events__l">${esc(e.league)} · ${ST.eventWhen(e)}</span></span><span class="events__cd" data-ev="${i}"></span></li>`).join("") : `<li><span class="events__l">Скоро добавим ближайшие матчи.</span></li>`;
-    const cds = $$("[data-ev]");
-    ST.onTick(now => cds.forEach(c => { const e = evs[c.dataset.ev]; c.textContent = e.dateOnly ? "" : (now.getTime() >= e.at ? "идёт" : ST.countdown(e.at, now.getTime())); }));
+    eventList("#events", ev.filter(e => e.category === "football").slice(0, 6), "Скоро добавим ближайшие матчи.");
+    eventList("#fights", ev.filter(e => e.category !== "football").slice(0, 6), "Скоро добавим ближайшие бои.");
+  }
+
+  const EV_ICO = { football: "FB", mma: "MMA", boxing: "BOX" };
+  function eventList(sel, list, emptyText) {
+    const ul = $(sel);
+    if (!ul) return;
+    ul.innerHTML = list.length
+      ? list.map((e, i) => `<li><span class="events__ico events__ico--${e.category}">${EV_ICO[e.category] || "FB"}</span><span><span class="events__t">${esc(e.title)}</span><br><span class="events__l">${esc(e.league)} · ${ST.eventWhen(e)}</span></span><span class="events__cd" data-i="${i}"></span></li>`).join("")
+      : `<li><span class="events__l">${emptyText}</span></li>`;
+    const cds = $$("[data-i]", ul);
+    ST.onTick(now => cds.forEach(c => {
+      const e = list[c.dataset.i], t = now.getTime();
+      c.textContent = e.dateOnly ? "" : (t >= e.at ? "идёт" : ST.countdown(e.at, t));
+    }));
   }
 
   /* ---------- старт ---------- */

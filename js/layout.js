@@ -1,4 +1,4 @@
-/* ===== Общие части страниц: шапка, меню, окна, подвал =====
+/* ===== Общие части страниц: шапка, меню, поиск, подвал =====
    Шапка и подвал один раз описаны здесь и подставляются на каждую страницу. */
 (function () {
   const { ICONS: I, esc } = ST;
@@ -60,8 +60,6 @@
       </nav>
       <div class="header__actions">
         <button class="icon-btn" data-open="search" aria-label="Поиск">${I.search}</button>
-        <button class="icon-btn icon-btn--user" data-open="login" aria-label="Войти">${I.user}</button>
-        <button class="btn btn--red header__login" data-open="subscribe">Подписаться</button>
         <button class="icon-btn burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -100,14 +98,7 @@
     <nav class="drawer__nav">
       ${NAV.map((n, i) => `<a style="--i:${i}" data-nav="${n.key}" href="${href(n.key)}"><span class="num">0${i + 1}</span>${n.label}</a>`).join("")}
       <button style="--i:7" data-open="search"><span class="num">08</span>Поиск</button>
-      <button style="--i:8" data-open="login"><span class="num">09</span>Войти</button>
     </nav>
-    <div class="drawer__foot">
-      <button class="btn btn--red" data-open="subscribe">Подписаться на новости</button>
-      <div class="socials">
-        <a href="#" aria-label="Telegram">${I.tg}</a><a href="#" aria-label="Instagram">${I.ig}</a><a href="#" aria-label="YouTube">${I.yt}</a><a href="#" aria-label="TikTok">${I.tt}</a>
-      </div>
-    </div>
   </aside>`;
 
   const search = `
@@ -122,40 +113,6 @@
     </div>
   </div>`;
 
-  const modals = `
-  <div class="modal" id="subscribe" role="dialog" aria-modal="true" aria-labelledby="subTitle">
-    <div class="modal__bg" data-close="subscribe"></div>
-    <div class="modal__box">
-      <button class="icon-btn modal__close" data-close="subscribe" aria-label="Закрыть">${I.close}</button>
-      <div class="modal__icon">${I.bell}</div>
-      <h3 class="modal__title" id="subTitle">Будь первым<br>в игре</h3>
-      <p class="modal__text">Главные новости футбола и ММА — одним письмом каждое утро.</p>
-      <form class="form" data-form="subscribe">
-        <div class="field"><input id="subEmail" type="email" placeholder=" " required><label for="subEmail">Ваш e-mail</label></div>
-        <div class="form__row">
-          <label class="check"><input type="checkbox" checked> Футбол</label>
-          <label class="check"><input type="checkbox" checked> ММА</label>
-        </div>
-        <button class="btn btn--red" type="submit">Подписаться</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <div class="modal__bg" data-close="login"></div>
-    <div class="modal__box">
-      <button class="icon-btn modal__close" data-close="login" aria-label="Закрыть">${I.close}</button>
-      <h3 class="modal__title" id="loginTitle">Личный кабинет</h3>
-      <p class="modal__text">Сохраняйте статьи и получайте уведомления о матчах.</p>
-      <div class="seg" id="loginSeg"><button class="is-active" data-mode="in">Вход</button><button data-mode="up">Регистрация</button></div>
-      <form class="form" data-form="login">
-        <div class="field" data-only="up" hidden><input id="lgName" type="text" placeholder=" "><label for="lgName">Имя</label></div>
-        <div class="field"><input id="lgEmail" type="email" placeholder=" " required><label for="lgEmail">E-mail</label></div>
-        <div class="field"><input id="lgPass" type="password" placeholder=" " required minlength="4"><label for="lgPass">Пароль</label></div>
-        <button class="btn btn--red" type="submit" id="loginSubmit">Войти</button>
-      </form>
-    </div>
-  </div>`;
 
   const tabbar = `
   <nav class="tabbar" aria-label="Нижнее меню">
@@ -177,18 +134,9 @@
         <div>
           <a class="logo" href="index.html"><img class="logo__img" src="images/logo-365-sport-radar.png" alt="365 Sport Radar" width="1044" height="316"></a>
           <p class="footer__about">Спортивный портал Таджикистана: футбол, ММА, турниры и видео. Новости, которые двигаются так же быстро, как игра.</p>
-          <div class="socials">
-            <a href="#" aria-label="Telegram">${I.tg}</a><a href="#" aria-label="Instagram">${I.ig}</a><a href="#" aria-label="YouTube">${I.yt}</a><a href="#" aria-label="TikTok">${I.tt}</a>
-          </div>
         </div>
         <div><h4>Разделы</h4><ul class="footer__links">${NAV.map(n => `<li><a href="${href(n.key)}">${n.label}</a></li>`).join("")}</ul></div>
-        <div><h4>Турниры</h4><ul class="footer__links">${TOURNAMENTS.slice(0, 5).map(t => `<li><button data-search="${esc(t.q)}">${t.name}</button></li>`).join("")}</ul></div>
-        <div><h4>Редакция</h4><ul class="footer__links">
-          <li><button data-open="subscribe">Подписка на новости</button></li>
-          <li><button data-open="login">Личный кабинет</button></li>
-          <li><a href="mailto:info@sports.tj">info@sports.tj</a></li>
-          <li><a href="#" data-toast="Раздел «Реклама» скоро откроется">Реклама на сайте</a></li>
-        </ul></div>
+        <div><h4>Турниры</h4><ul class="footer__links">${TOURNAMENTS.map(t => `<li><button data-search="${esc(t.q)}">${t.name}</button></li>`).join("")}</ul></div>
       </div>
       <div class="footer__big">SPORT RADAR</div>
     </div>
@@ -204,7 +152,7 @@
   const foot = document.getElementById("site-footer");
   let showPreloader = false;
   try { showPreloader = !sessionStorage.getItem("st_seen"); sessionStorage.setItem("st_seen", "1"); } catch (e) {}
-  if (head) head.outerHTML = (showPreloader ? preloader : "") + topbar + header + clockPop + drawer + search + modals;
+  if (head) head.outerHTML = (showPreloader ? preloader : "") + topbar + header + clockPop + drawer + search;
   if (foot) foot.outerHTML = footer + tabbar;
 
   ST.NAV = NAV;

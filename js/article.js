@@ -17,6 +17,7 @@
   const prev = POSTS[(idx - 1 + POSTS.length) % POSTS.length];
   const next = POSTS[(idx + 1) % POSTS.length];
   const related = POSTS.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
+  const upcoming = (ST.events || []).slice(0, 5);
   const initials = p.author.split(" ").map(w => w[0]).join("").slice(0, 2);
 
   document.title = p.title + " — 365 Sport Radar";
@@ -41,7 +42,6 @@
           <span class="a-author"><span class="avatar">${initials}</span>${esc(p.author)}</span>
           <span>${I.clock} ${ST.formatDate(p.date, true)}</span>
           <span>${I.book} ${ST.readTime(p)} мин чтения</span>
-          <span>${I.eye} ${ST.views(p)}</span>
         </div>
       </div>
     </section>
@@ -49,7 +49,6 @@
     <div class="container a-layout">
       <aside class="a-side">
         <button class="icon-btn like" id="likeBtn" aria-label="Нравится">${I.heart}</button>
-        <span class="a-side__n" id="likeN"></span>
         <button class="icon-btn" id="saveBtn" aria-label="Сохранить">${I.bookmark}</button>
         <div class="share-wrap" id="shareWrap">
           <button class="icon-btn" id="shareBtn" aria-label="Поделиться">${I.share}</button>
@@ -78,11 +77,10 @@
           <div class="panel__title">Читайте также</div>
           ${related.map(r => `<a class="mini" href="${ST.postUrl(r)}"><img src="${r.image}" alt="" loading="lazy"><span><span class="mini__t">${esc(r.title)}</span><span class="mini__m" style="display:block">${ST.timeAgo(r.date)}</span></span></a>`).join("")}
         </div>
-        <div class="panel panel--cta">
-          <span class="orb"></span>
-          <div><h3>Не пропусти<br>главное</h3><p>Свежие новости каждое утро.</p></div>
-          <button class="btn btn--red" data-open="subscribe">Подписаться</button>
-        </div>
+        ${upcoming.length ? `<div class="panel">
+          <div class="panel__title">Ближайшие события</div>
+          <ul class="events">${upcoming.map(e => `<li><span class="events__ico events__ico--${e.category}">${{ football: "FB", mma: "MMA", boxing: "BOX" }[e.category] || "FB"}</span><span><span class="events__t">${esc(e.title)}</span><br><span class="events__l">${esc(e.league)} · ${ST.eventWhen(e)}</span></span></li>`).join("")}</ul>
+        </div>` : ""}
       </aside>
     </div>
 
@@ -119,12 +117,10 @@
     get(k) { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  const base = parseInt(ST.views(p)) % 400 + 40;
-  const likeBtn = $("#likeBtn"), likeN = $("#likeN"), saveBtn = $("#saveBtn");
+  const likeBtn = $("#likeBtn"), saveBtn = $("#saveBtn");
   function paint() {
     const liked = store.get("st_likes").includes(p.id);
     likeBtn.classList.toggle("is-liked", liked);
-    likeN.textContent = base + (liked ? 1 : 0);
     const saved = store.get("st_saved").includes(p.id);
     saveBtn.style.color = saved ? "var(--gold)" : "";
     saveBtn.querySelector("svg").style.fill = saved ? "currentColor" : "none";

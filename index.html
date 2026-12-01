@@ -9,13 +9,13 @@
   <link rel="icon" href="images/favicon.png" type="image/png">
 
   <!-- Стили (папка css/) -->
-  <link rel="stylesheet" href="css/fonts.css?v=20261201b">
-  <link rel="stylesheet" href="css/base.css?v=20261201b">
-  <link rel="stylesheet" href="css/animations.css?v=20261201b">
-  <link rel="stylesheet" href="css/header.css?v=20261201b">
-  <link rel="stylesheet" href="css/components.css?v=20261201b">
-  <link rel="stylesheet" href="css/home.css?v=20261201b">
-  <link rel="stylesheet" href="css/mobile.css?v=20261201b">
+  <link rel="stylesheet" href="css/fonts.css?v=20261201c">
+  <link rel="stylesheet" href="css/base.css?v=20261201c">
+  <link rel="stylesheet" href="css/animations.css?v=20261201c">
+  <link rel="stylesheet" href="css/header.css?v=20261201c">
+  <link rel="stylesheet" href="css/components.css?v=20261201c">
+  <link rel="stylesheet" href="css/home.css?v=20261201c">
+  <link rel="stylesheet" href="css/mobile.css?v=20261201c">
 </head>
 <body data-page="home">
 
@@ -42,24 +42,20 @@
       </div>
     </section>
 
-    <!-- Нижние виджеты -->
+    <!-- Нижние виджеты: главное, ближайшие матчи, ближайшие бои (данные из data/news.js и data/events.js) -->
     <section class="section">
       <div class="container widgets">
         <div class="panel reveal">
-          <div class="panel__title">Самое читаемое <small>за сутки</small></div>
+          <div class="panel__title">Главное <small>свежие материалы</small></div>
           <ol class="top-list" id="topList"></ol>
         </div>
         <div class="panel reveal" style="--d:.1s">
-          <div class="panel__title">Ближайшие события <small>до начала</small></div>
+          <div class="panel__title">Ближайшие матчи <small>время Душанбе</small></div>
           <ul class="events" id="events"></ul>
         </div>
-        <div class="panel panel--cta reveal" style="--d:.2s">
-          <span class="orb"></span>
-          <div>
-            <h3>Вся игра<br>в одном письме</h3>
-            <p>Подпишитесь — и каждое утро получайте главное из мира футбола и ММА.</p>
-          </div>
-          <button class="btn btn--red" data-open="subscribe">Подписаться бесплатно</button>
+        <div class="panel reveal" style="--d:.2s">
+          <div class="panel__title">Октагон и ринг <small>UFC · ММА · бокс</small></div>
+          <ul class="events" id="fights"></ul>
         </div>
       </div>
     </section>
@@ -72,7 +68,7 @@
        Данные (data/) обновляются каждые 5 минут, код — при смене VERSION. -->
   <script>
     (function () {
-      var VERSION = "20261201b";
+      var VERSION = "20261201c";
       var T = Math.floor(Date.now() / 300000);
       var data = ["posts", "news", "archive", "events"].map(function (f) { return "data/" + f + ".js?t=" + T; });
       var code = ["utils", "layout", "clock", "ui", "home"].map(function (f) { return "js/" + f + ".js?v=" + VERSION; });

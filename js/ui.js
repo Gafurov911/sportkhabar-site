@@ -1,4 +1,4 @@
-/* ===== Интерфейс: меню, поиск, окна, уведомления, эффекты ===== */
+/* ===== Интерфейс: меню, поиск, уведомления, эффекты ===== */
 (function () {
   const { $, $$, ICONS: I, esc } = ST;
   const POSTS = window.POSTS || [];
@@ -31,7 +31,6 @@
     layers.push(id);
     if (id === "drawer") { $("#backdrop").classList.add("is-open"); $("#burger").classList.add("is-open"); $("#burger").setAttribute("aria-expanded", "true"); }
     if (id === "search") setTimeout(() => $("#searchInput").focus(), 120);
-    if (id === "subscribe" || id === "login") setTimeout(() => { const i = $("input:not([hidden])", el); if (i) i.focus(); }, 200);
     lockScroll();
   }
   function close(id) {
@@ -51,9 +50,7 @@
     const c = e.target.closest("[data-close]");
     if (c) { close(c.dataset.close); return; }
     const s = e.target.closest("[data-search]");
-    if (s) { e.preventDefault(); open("search"); runSearch(s.dataset.search); return; }
-    const t = e.target.closest("[data-toast]");
-    if (t) { e.preventDefault(); ST.toast(t.dataset.toast); }
+    if (s) { e.preventDefault(); open("search"); runSearch(s.dataset.search); }
   });
   $("#burger").addEventListener("click", () => ($("#drawer").classList.contains("is-open") ? close("drawer") : open("drawer")));
   $("#backdrop").addEventListener("click", () => close("drawer"));
@@ -129,23 +126,6 @@
     runSearch();
   }
 
-  /* ---------- формы ---------- */
-  const seg = $("#loginSeg");
-  if (seg) seg.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("button", seg).forEach(x => x.classList.toggle("is-active", x === b));
-    const up = b.dataset.mode === "up";
-    $$('[data-only="up"]').forEach(f => (f.hidden = !up));
-    $("#loginSubmit").textContent = up ? "Создать аккаунт" : "Войти";
-  });
-  $$("form[data-form]").forEach(f => f.addEventListener("submit", e => {
-    e.preventDefault();
-    const kind = f.dataset.form;
-    close(kind);
-    ST.toast(kind === "subscribe" ? "Готово! Вы подписаны на рассылку 365 Sport Radar" : "Добро пожаловать в 365 Sport Radar!");
-    f.reset();
-  }));
-
   /* ---------- шапка при прокрутке, кнопка «наверх» ---------- */
   const header = $("#header"), toTop = $("#toTop"), ring = $("#toTopRing");
   const C = 2 * Math.PI * 26;
@@ -182,11 +162,4 @@
       card.addEventListener("mouseleave", () => (card.style.transform = ""));
     });
   };
-
-  /* ---------- окно подписки само один раз ---------- */
-  try {
-    if (!localStorage.getItem("st_sub")) setTimeout(() => {
-      if (!layers.length) { open("subscribe"); localStorage.setItem("st_sub", "1"); }
-    }, 45000);
-  } catch (e) {}
 })();

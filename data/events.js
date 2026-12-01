@@ -4,7 +4,7 @@
    at — время начала ПО ДУШАНБЕ: "ГГГГ-ММ-ДДTчч:мм".
         Если точное время неизвестно — только дата: "ГГГГ-ММ-ДД".
    Прошедшие события исчезают сами через 3 часа после начала.
-   category: "football" | "mma"
+   category: "football" | "mma" | "boxing"
    ========================================================================== */
 
 window.EVENTS = [
@@ -20,6 +20,7 @@ window.EVENTS = [
   // Выходные
   { league: "АПЛ", title: "Челси — Ливерпуль", at: "2026-12-05T17:30", category: "football" },
   { league: "UFC", title: "Адесанья — Магомедов, Эр-Рияд", at: "2026-12-05T23:00", category: "mma" },
+  { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-05", category: "boxing" },
   { league: "Ла Лига", title: "Барселона — Сельта", at: "2026-12-06T01:00", category: "football" },
   { league: "АПЛ", title: "Брентфорд — Ман Сити", at: "2026-12-06T01:00", category: "football" },
   { league: "Ла Лига", title: "Атлетик — Реал Мадрид", at: "2026-12-06T20:15", category: "football" },
@@ -32,8 +33,12 @@ window.EVENTS = [
   { league: "Лига чемпионов", title: "Арсенал — Реал Мадрид", at: "2026-12-10T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Боруссия Д — Интер", at: "2026-12-10T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Ливерпуль — Порту", at: "2026-12-10T01:00", category: "football" },
+  // Бокс
+  { league: "Бокс", title: "Фьюри — Джошуа, Кардифф", at: "2026-12-11", category: "boxing" },
+  { league: "Бокс", title: "Бивол — Смит, Екатеринбург", at: "2026-12-12", category: "boxing" },
   // UFC 335
   { league: "UFC 335", title: "Оливейра — Лопес, Лас-Вегас", at: "2026-12-13", category: "mma" },
+  { league: "Бокс", title: "Цзю — Лара, Голд-Кост", at: "2026-12-13", category: "boxing" },
   // ACA 211
   { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" }
 ];
