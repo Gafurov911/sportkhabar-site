@@ -86,8 +86,6 @@
   ST.setActiveNav = function (key) {
     $$("[data-nav]").forEach(a => a.classList.toggle("is-active", a.dataset.nav === key));
     moveInk($(`.nav [data-nav="${key}"]`));
-    const m = $(`#mnav [data-nav="${key}"]`);
-    if (m) m.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   };
   $$(".nav .nav__link[data-nav]").forEach(a => {
     a.addEventListener("mouseenter", () => moveInk(a));

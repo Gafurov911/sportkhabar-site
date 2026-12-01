@@ -63,10 +63,6 @@
         <button class="icon-btn burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
-    <nav class="mnav" id="mnav" aria-label="Разделы">
-      ${NAV.map(n => `<a data-nav="${n.key}" href="${href(n.key)}" class="${n.key === "all" ? "is-home" : ""}">${n.key === "all" ? I.home : n.icon + n.label}</a>`).join("")}
-      <a href="#" data-open="search" data-tour>${I.cup}Турниры</a>
-    </nav>
   </header>`;
 
   const clockPop = `

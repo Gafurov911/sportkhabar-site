@@ -1,6 +1,3 @@
-/* ===== Мобильная навигация-пилюли (скрыта на десктопе) ===== */
-.mnav { display: none; }
-
 /* ===== Планшеты ===== */
 @media (max-width: 1180px) {
   .nav__link { padding: 10px 10px; font-size: 13px; }
@@ -41,22 +38,6 @@
   .header__in { gap: 12px; }
   .header.is-scrolled .header__in { height: 56px; }
   .logo__img, .header.is-scrolled .logo__img { height: 36px; }
-
-  /* горизонтальное меню-пилюли */
-  .mnav {
-    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-    padding: 10px 14px; border-top: 1px solid var(--line);
-    scroll-snap-type: x proximity;
-  }
-  .mnav::-webkit-scrollbar { display: none; }
-  .mnav a {
-    flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px;
-    height: 40px; padding: 0 14px; border-radius: 10px;
-    font-family: var(--font-head); font-weight: 700; font-size: 14px; color: rgba(255,255,255,.85);
-    scroll-snap-align: start; transition: background .25s, color .25s;
-  }
-  .mnav a.is-active { background: var(--red); color: #fff; box-shadow: 0 6px 18px -6px rgba(30,136,255,.9); }
-  .mnav a.is-home { padding: 0 16px; }
 
   /* hero */
   .hero { padding-top: 0; }
