@@ -88,6 +88,10 @@ svg { flex-shrink: 0; }
 }
 .tag--football { background: linear-gradient(135deg, #3fc56b, #239a5a); }
 .tag--mma { background: linear-gradient(135deg, var(--red), #1460d6); }
+.tag--boxing { background: linear-gradient(135deg, #2bb9c4, #1a7f9a); }
+.tag--other { background: linear-gradient(135deg, #7a5cff, #4a39c9); }
+.card--boxing .card__bar { background: #2bb9c4; box-shadow: 0 0 14px #2bb9c4; }
+.card--other .card__bar { background: #9a84ff; box-shadow: 0 0 14px #7a5cff; }
 .tag--ghost { background: rgba(255,255,255,.08); color: var(--muted); }
 
 .btn {

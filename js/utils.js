@@ -34,7 +34,9 @@
 
   const CATS = {
     football: { label: "Футбол", short: "FB" },
-    mma: { label: "ММА", short: "MMA" }
+    mma: { label: "ММА", short: "MMA" },
+    boxing: { label: "Бокс", short: "BOX" },
+    other: { label: "Другие виды", short: "SP" }
   };
 
   function parseDate(s) {
