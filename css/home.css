@@ -65,7 +65,7 @@
 .thumb.is-active .thumb__bar { animation: fillBar var(--slide-time, 7s) linear forwards; }
 .hero__box.is-paused .thumb.is-active .thumb__bar { animation-play-state: paused; }
 
-.hero__arrows { position: absolute; left: 56px; top: 32px; z-index: 4; display: flex; gap: 8px; }
+.hero__arrows { position: absolute; right: 120px; top: 24px; z-index: 4; display: flex; gap: 8px; }
 .hero__arrows button {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(5,16,36,.5); border: 1px solid var(--line-2); backdrop-filter: blur(8px);

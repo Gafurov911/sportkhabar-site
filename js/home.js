@@ -2,7 +2,12 @@
    Все блоки строятся из data/posts.js — HTML руками править не нужно. */
 (function () {
   const { $, $$, ICONS: I, esc, CATS } = ST;
-  const POSTS = window.POSTS || [];
+  const ALL = window.POSTS || [];
+  // Архив: помеченные archived и всё, что старше 7 дней
+  const ARCHIVE_DAYS = 7;
+  const isArchived = p => p.archived || Date.now() - ST.parseDate(p.date).getTime() > ARCHIVE_DAYS * 864e5;
+  const POSTS = ALL.filter(p => !isArchived(p));
+  const ARCH = ALL.filter(isArchived);
   const PAGE_SIZE = 9;
   const SLIDE_TIME = 7000;
 
@@ -12,11 +17,13 @@
     { key: "mma", label: "ММА", test: p => p.category === "mma" },
     { key: "news", label: "Новости", test: p => p.type === "news" },
     { key: "articles", label: "Статьи", test: p => p.type === "article" },
-    { key: "video", label: "Видео", test: p => p.video }
+    { key: "video", label: "Видео", test: p => p.video },
+    { key: "archive", label: "Архив", test: () => true, source: () => ARCH }
   ];
 
   /* ---------- HERO-слайдер ---------- */
-  const heroPosts = POSTS.filter(p => p.hero);
+  let heroPosts = POSTS.filter(p => p.hero);
+  if (!heroPosts.length) heroPosts = POSTS.slice(0, 3);
   const box = $("#heroBox");
   let cur = 0, timer = null;
 
@@ -119,7 +126,7 @@
   function renderGrid() {
     const f = FILTERS.find(x => x.key === active) || FILTERS[0];
     // в режиме «Все» посты из слайдера не дублируются в ленте
-    let list = POSTS.filter(f.test);
+    let list = (f.source ? f.source() : POSTS).filter(f.test);
     if (active === "all") list = list.filter(p => !p.hero);
     if (active === "all" && list.length < 3) list = POSTS.slice();
     const page = list.slice(0, shown);
@@ -130,7 +137,8 @@
       wide.add(p.id);
     }
     grid.classList.remove("is-switching"); void grid.offsetWidth; grid.classList.add("is-switching");
-    grid.innerHTML = page.length ? page.map((p, i) => card(p, i, wide.has(p.id))).join("") : `<div class="empty">В этом разделе пока нет материалов.</div>`;
+    const emptyText = active === "archive" ? "Архив пока пуст. Сюда автоматически попадают новости старше 7 дней." : "В этом разделе пока нет материалов.";
+    grid.innerHTML = page.length ? page.map((p, i) => card(p, i, wide.has(p.id))).join("") : `<div class="empty">${emptyText}</div>`;
     countEl.textContent = list.length + " " + ST.plural(list.length, "материал", "материала", "материалов");
     moreWrap.hidden = list.length <= shown;
     ST.reveal(grid); ST.tilt(grid);
@@ -155,9 +163,10 @@
     $("#topList").innerHTML = top.map((p, i) => `<li><a href="${ST.postUrl(p)}"><span class="top-list__n">${i + 1}</span><span><span class="top-list__t">${esc(p.title)}</span><span class="top-list__m">${CATS[p.category].label} · ${I.eye} ${ST.views(p)}</span></span></a></li>`).join("");
 
     const ev = ST.events || [];
-    $("#events").innerHTML = ev.map((e, i) => `<li><span class="events__ico events__ico--${e.category}">${e.category === "mma" ? "MMA" : "FB"}</span><span><span class="events__t">${esc(e.title)}</span><br><span class="events__l">${esc(e.league)}</span></span><span class="events__cd" data-ev="${i}"></span></li>`).join("");
+    const evs = ev.slice(0, 6);
+    $("#events").innerHTML = evs.length ? evs.map((e, i) => `<li><span class="events__ico events__ico--${e.category}">${e.category === "mma" ? "MMA" : "FB"}</span><span><span class="events__t">${esc(e.title)}</span><br><span class="events__l">${esc(e.league)} · ${ST.eventWhen(e)}</span></span><span class="events__cd" data-ev="${i}"></span></li>`).join("") : `<li><span class="events__l">Скоро добавим ближайшие матчи.</span></li>`;
     const cds = $$("[data-ev]");
-    ST.onTick(now => cds.forEach(c => (c.textContent = ST.countdown(ev[c.dataset.ev].at, now.getTime()))));
+    ST.onTick(now => cds.forEach(c => { const e = evs[c.dataset.ev]; c.textContent = e.dateOnly ? "" : (now.getTime() >= e.at ? "идёт" : ST.countdown(e.at, now.getTime())); }));
   }
 
   /* ---------- старт ---------- */
