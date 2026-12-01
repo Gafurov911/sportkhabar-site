@@ -67,9 +67,27 @@
   }
 
   // ---- бегущая строка с таймерами до событий ----
+  // Время в data/events.js — по Душанбе: "2026-12-05T23:00" или только дата "2026-12-13".
+  // Прошедшие события скрываются сами (через 3 часа после начала).
   const start = Date.now();
-  const events = (window.EVENTS || []).map(e => Object.assign({}, e, { at: start + e.inHours * 3600e3 }));
+  const parseAt = s => new Date(s.length > 10 ? s + ":00+05:00" : s + "T12:00:00+05:00").getTime();
+  const events = (window.EVENTS || []).map(e => {
+    if (e.at == null) return Object.assign({}, e, { at: start + (e.inHours || 0) * 3600e3 });
+    return Object.assign({}, e, { dateOnly: e.at.length <= 10, at: parseAt(e.at) });
+  }).filter(e => e.at + (e.dateOnly ? 86400e3 : 3 * 3600e3) > start)
+    .sort((a, b) => a.at - b.at);
   ST.events = events;
+
+  ST.eventWhen = function (e) {
+    const d = new Date(e.at);
+    const day = d.toLocaleDateString("ru-RU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+    return e.dateOnly ? day : day + ", " + d.toLocaleTimeString("ru-RU", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  };
+  ST.eventStatus = function (e, now) {
+    if (e.dateOnly) return "";
+    if (now >= e.at) return "идёт";
+    return "через " + ST.countdown(e.at, now);
+  };
 
   ST.countdown = function (at, now) {
     let d = Math.max(0, Math.floor((at - now) / 1000));
@@ -82,11 +100,13 @@
 
   const track = $("#ticker");
   if (track && events.length) {
-    const item = (e, i) => `<span class="ticker__item"><i class="dot dot--${e.category}"></i>${e.league} · <b>${e.title}</b> <span class="cd" data-cd="${i}"></span></span>`;
-    const one = events.map(item).join("");
+    const list = events.slice(0, 14);
+    const item = (e, i) => `<span class="ticker__item"><i class="dot dot--${e.category}"></i>${e.league} · <b>${e.title}</b> · ${ST.eventWhen(e)} <span class="cd" data-cd="${i}"></span></span>`;
+    const one = list.map(item).join("");
     track.innerHTML = one + one; // дубль для бесшовной прокрутки
+    track.style.animationDuration = Math.max(40, list.length * 9) + "s";
     const cds = $$("[data-cd]", track);
-    ST.onTick(now => cds.forEach(c => (c.textContent = "через " + ST.countdown(events[c.dataset.cd].at, now.getTime()))));
+    ST.onTick(now => cds.forEach(c => (c.textContent = ST.eventStatus(list[c.dataset.cd], now.getTime()))));
   }
 
   // ---- открытие поп-апа ----

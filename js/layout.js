@@ -9,16 +9,17 @@
     { key: "mma", label: "ММА", icon: I.glove },
     { key: "news", label: "Новости", icon: I.news },
     { key: "articles", label: "Статьи", icon: I.article },
-    { key: "video", label: "Видео", icon: I.play }
+    { key: "video", label: "Видео", icon: I.play },
+    { key: "archive", label: "Архив", icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>' }
   ];
 
   const TOURNAMENTS = [
     { name: "Премьер-лига (АПЛ)", sub: "Англия", q: "АПЛ", cat: "football", ico: "PL" },
     { name: "Лига чемпионов", sub: "Европа", q: "Лига чемпионов", cat: "football", ico: "UCL" },
-    { name: "King's Cup 2026", sub: "Сборная Таджикистана", q: "King's Cup", cat: "football", ico: "KC" },
+    { name: "Ла Лига", sub: "Испания", q: "Ла Лига", cat: "football", ico: "LL" },
     { name: "Высшая лига Таджикистана", sub: "Чемпионат страны", q: "Таджикистан", cat: "football", ico: "TJ" },
     { name: "UFC", sub: "Турниры и рейтинги", q: "UFC", cat: "mma", ico: "UFC" },
-    { name: "Легчайший вес", sub: "Бои и претенденты", q: "Легчайший вес", cat: "mma", ico: "BW" }
+    { name: "ACA", sub: "Лига ACA", q: "ACA", cat: "mma", ico: "ACA" }
   ];
 
   const href = key => "index.html#" + key;
@@ -98,8 +99,8 @@
     </div>
     <nav class="drawer__nav">
       ${NAV.map((n, i) => `<a style="--i:${i}" data-nav="${n.key}" href="${href(n.key)}"><span class="num">0${i + 1}</span>${n.label}</a>`).join("")}
-      <button style="--i:6" data-open="search"><span class="num">07</span>Поиск</button>
-      <button style="--i:7" data-open="login"><span class="num">08</span>Войти</button>
+      <button style="--i:7" data-open="search"><span class="num">08</span>Поиск</button>
+      <button style="--i:8" data-open="login"><span class="num">09</span>Войти</button>
     </nav>
     <div class="drawer__foot">
       <button class="btn btn--red" data-open="subscribe">Подписаться на новости</button>
@@ -115,7 +116,7 @@
     <div class="search__in">
       <div class="search__top">${I.search}<input class="search__input" id="searchInput" type="search" placeholder="Найти новость, клуб, бойца…" autocomplete="off"></div>
       <div class="search__hint">
-        ${["UFC", "Лига чемпионов", "Таджикистан", "АПЛ", "Роналду", "Ян"].map(q => `<button class="chip" data-q="${q}">${q}</button>`).join("")}
+        ${["UFC", "Лига чемпионов", "Таджикистан", "АПЛ", "Ла Лига", "Бокс"].map(q => `<button class="chip" data-q="${q}">${q}</button>`).join("")}
       </div>
       <div class="search__results" id="searchResults"></div>
     </div>
