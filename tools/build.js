@@ -85,7 +85,8 @@ function page(p) {
       <h1 class="a-title">${esc(p.title)}</h1>
       <div class="a-meta"><span>${esc(p.author || NAME)}</span><time datetime="${iso(p.date)}">${human(p.date)}</time></div>
       <div style="margin-top:30px">
-        <p class="a-lead">${esc(p.lead)}</p>
+        <p class="a-lead">${esc(p.lead)}</p>${p.figure ? `
+        <figure class="a-figure"><img src="${esc(p.figure)}" alt="${esc(p.title)}"></figure>` : ""}
         <div class="a-body">
           ${body}
         </div>

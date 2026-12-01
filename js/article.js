@@ -64,6 +64,7 @@
 
       <article>
         <p class="a-lead reveal">${esc(p.lead)}</p>
+        ${p.figure ? `<figure class="a-figure reveal"><img src="${esc(p.figure)}" alt="${esc(p.title)}" loading="lazy"></figure>` : ""}
         <div class="a-body" id="aBody">${body}</div>
         <div class="a-tags">${(p.tags || []).map(t => `<button class="chip" data-search="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
         <nav class="pn">
