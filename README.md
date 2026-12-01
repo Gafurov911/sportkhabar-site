@@ -10,6 +10,9 @@ article.html        страница материала (article.html?id=...)
 about.html          о проекте
 contacts.html       контакты редакции
 privacy.html        политика конфиденциальности
+news/<id>.html      страницы статей для Google — создаются автоматически, вручную не править
+sitemap.xml, robots.txt  тоже создаются автоматически
+tools/build.js      сборка news/, sitemap.xml и robots.txt (запускается при публикации)
 data/
   news.js           свежие новости (самая новая — первой)
   archive.js        старые новости (переносятся из news.js)
@@ -40,7 +43,7 @@ fonts/              Montserrat и Inter
 
 В `data/news.js` добавьте объект в начало массива `NEWS`:
 
-- `id` — латиницей, без пробелов; `title`, `lead`, `date` ("ГГГГ-ММ-ДДTчч:мм" по Душанбе)
+- `id` — латиница, цифры и дефис (это адрес страницы: news/<id>.html); `title`, `lead`, `date` ("ГГГГ-ММ-ДДTчч:мм" по Душанбе)
 - `category` — "football" | "mma" | "boxing" | "other"; `type` — "news" или "article" (анонс, обзор)
 - `hero: true` — в большой слайдер (держите не больше 5)
 - `image` — фото в `images/` или градиент `images/covers/*.svg`

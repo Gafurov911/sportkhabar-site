@@ -1,8 +1,8 @@
-/* ===== Страница статьи: article.html?id=... ===== */
+/* ===== Страница статьи: news/<id>.html (или article.html?id=...) ===== */
 (function () {
   const { $, $$, ICONS: I, esc, CATS } = ST;
   const POSTS = window.POSTS || [];
-  const id = new URLSearchParams(location.search).get("id");
+  const id = document.body.dataset.id || new URLSearchParams(location.search).get("id");
   const idx = POSTS.findIndex(p => p.id === id);
   const root = $("#article");
 

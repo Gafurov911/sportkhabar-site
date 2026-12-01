@@ -72,7 +72,8 @@
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function postUrl(post) { return "article.html?id=" + encodeURIComponent(post.id); }
+  // постоянный адрес статьи (страницы создаёт tools/build.js)
+  function postUrl(post) { return "news/" + encodeURIComponent(post.id) + ".html"; }
 
   function tagHtml(cat) {
     return '<span class="tag tag--' + cat + '">' + CATS[cat].label + "</span>";
