@@ -4,7 +4,6 @@
 /* ===== Планшеты ===== */
 @media (max-width: 1180px) {
   .nav__link { padding: 10px 10px; font-size: 13px; }
-  .header__login { display: none; }
   .hero__thumbs { width: 250px; }
   .a-layout { grid-template-columns: 60px minmax(0, 1fr); }
   .a-aside { display: none; }
@@ -14,8 +13,8 @@
   .nav { display: none; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .widgets { grid-template-columns: 1fr 1fr; }
-  .widgets .panel--cta { grid-column: 1 / -1; }
-  .footer__in { grid-template-columns: 1fr 1fr; }
+  .widgets .panel:last-child { grid-column: 1 / -1; }
+  .footer__in { grid-template-columns: 1fr 1fr 1fr; }
   .hero__thumbs { display: none; }
   .hero__dots {
     display: flex; gap: 8px; position: absolute; z-index: 4; left: 50%; bottom: 18px; transform: translateX(-50%);
@@ -42,7 +41,6 @@
   .header__in { gap: 12px; }
   .header.is-scrolled .header__in { height: 56px; }
   .logo__img, .header.is-scrolled .logo__img { height: 36px; }
-  .header__actions .icon-btn--user { display: none; }
 
   /* горизонтальное меню-пилюли */
   .mnav {
@@ -64,7 +62,7 @@
   .hero { padding-top: 0; }
   .hero .container { padding: 0; }
   .hero__box { height: 430px; border-radius: 0; }
-  .slide__content { padding: 0 18px 48px; }
+  .slide__content { padding: 64px 18px 0; }
   .slide__title { font-size: 27px; margin-top: 10px; }
   .slide__title::after { width: 56px; height: 3px; margin-top: 14px; }
   .slide__lead { display: none; }
@@ -97,7 +95,6 @@
   .card__title, .card--wide .card__title { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .card__lead { display: none; }
   .card__meta { margin-top: 8px; font-size: 12px; gap: 10px; }
-  .card__meta .hide-sm { display: none; }
   .card__bar { left: 16px; height: 2px; width: 46px; }
   .card:hover .card__title { transform: none; }
   .tag { font-size: 10.5px; padding: 3px 9px; }
@@ -130,9 +127,6 @@
   .tabbar .is-active svg { color: var(--red-2); }
 
   .drawer__nav a, .drawer__nav button { font-size: 20px; }
-  .modal__box { padding: 28px 22px; border-radius: 22px; }
-  .modal { align-items: end; padding: 10px; }
-  .modal__box { transform: translateY(100%); }
 
   .search__in { padding-top: 70px; }
   .result img { width: 78px; height: 54px; }
@@ -149,7 +143,7 @@
     display: flex; justify-content: flex-start; align-items: center; gap: 8px; padding: 6px 0 16px;
     margin-bottom: 10px; border-bottom: 1px solid var(--line);
   }
-  .a-side hr, .a-side__n { display: none; }
+  .a-side hr { display: none; }
   .a-side .fs-ctrl { flex-direction: row !important; margin-left: auto; }
   .a-side .icon-btn { width: 42px; height: 42px; }
   .share-pop { left: 0; top: calc(100% + 8px); }

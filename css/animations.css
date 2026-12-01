@@ -3,16 +3,11 @@
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes secFlip { 0% { transform: translateY(-60%); opacity: 0; } 100% { transform: none; opacity: 1; } }
-@keyframes slashRun { 0% { transform: translateY(0); } 40% { transform: translateY(-6px); } 100% { transform: none; } }
-@keyframes slashLoad { from { transform: scaleY(.3); opacity: .4; } to { transform: scaleY(1); opacity: 1; } }
-@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
 @keyframes riseIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 @keyframes slideInR { to { opacity: 1; transform: none; } }
 @keyframes fillBar { from { width: 0; } to { width: 100%; } }
 @keyframes stripeIn { from { transform: skewX(-24deg) translateY(-110%); } to { transform: skewX(-24deg); } }
 @keyframes gridOut { 0% { opacity: 1; } 50% { opacity: .2; transform: translateY(6px); } 100% { opacity: 1; } }
-@keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-20px, 20px); } }
-@keyframes wobble { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-10deg); } 20% { transform: rotate(8deg); } 30% { transform: rotate(-4deg); } 40% { transform: rotate(0); } }
 @keyframes toastIn { from { opacity: 0; transform: translateY(20px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes toastOut { to { opacity: 0; transform: translateY(10px) scale(.95); } }
 @keyframes heartPop { 0% { transform: scale(1); } 30% { transform: scale(1.45); } 60% { transform: scale(.9); } 100% { transform: scale(1); } }
@@ -21,7 +16,6 @@
 /* ===== Появление при прокрутке ===== */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .reveal.is-in { opacity: 1; transform: none; }
-.reveal--left { transform: translateX(-40px); }
 .reveal--scale { transform: scale(.94); }
 
 /* блик по кнопке */

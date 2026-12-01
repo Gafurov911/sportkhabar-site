@@ -21,7 +21,6 @@
 .a-side .icon-btn:hover { border-color: var(--red); background: rgba(30,136,255,.12); }
 .like.is-liked { color: var(--red-2); border-color: var(--red) !important; }
 .like.is-liked svg { animation: heartPop .5s var(--ease-back); fill: currentColor; }
-.a-side__n { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: -4px; }
 .a-side hr { width: 24px; border: 0; border-top: 1px solid var(--line-2); margin: 6px 0; }
 
 .a-lead { font-size: 22px; line-height: 1.5; font-weight: 500; color: #fff; padding-left: 22px; border-left: 4px solid var(--red); }
