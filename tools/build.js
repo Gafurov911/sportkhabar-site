@@ -15,8 +15,9 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://sportkhabar.com";
-const NAME = "365 Sport Radar";
-const LOGO = SITE + "/images/logo-365-sport-radar.png";
+const NAME = "365 Sport Khabar";
+const LOGO = SITE + "/images/logo-365-sport-khabar.png";
+const COVER = SITE + "/images/og-cover.png";
 
 /* ---------- данные ---------- */
 const ctx = { window: {} };
@@ -34,8 +35,8 @@ const CATS = { football: "Футбол", mma: "ММА", boxing: "Бокс", othe
 const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 const human = d => { const [y, m, day] = d.slice(0, 10).split("-"); return `${+day} ${MONTHS[m - 1]} ${y}` + (d.length > 10 ? ", " + d.slice(11, 16) : ""); };
 const url = p => `${SITE}/news/${p.id}.html`;
-// соцсети не показывают SVG — для превью берём логотип, пока нет фото
-const shareImg = p => (/\.(jpe?g|png|webp)$/i.test(p.image) ? SITE + "/" + p.image.replace(/^\//, "") : LOGO);
+// соцсети не показывают SVG — для превью берём фирменную обложку, пока нет фото
+const shareImg = p => (/\.(jpe?g|png|webp)$/i.test(p.image) ? SITE + "/" + p.image.replace(/^\//, "") : COVER);
 
 /* ---------- шаблон ---------- */
 const tpl = fs.readFileSync(path.join(ROOT, "article.html"), "utf8");

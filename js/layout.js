@@ -40,8 +40,8 @@
   const header = `
   <header class="header" id="header">
     <div class="container header__in">
-      <a class="logo" href="index.html" aria-label="365 Sport Radar — на главную">
-        <img class="logo__img" src="images/logo-365-sport-radar.png" alt="365 Sport Radar" width="1044" height="316">
+      <a class="logo" href="index.html" aria-label="365 Sport Khabar — на главную">
+        <img class="logo__img" src="images/logo-365-sport-khabar.svg" alt="365 Sport Khabar" width="3126" height="957">
       </a>
       <nav class="nav" id="nav" aria-label="Главное меню">
         ${NAV.map(n => `<a class="nav__link" data-nav="${n.key}" href="${href(n.key)}">${n.label}</a>`).join("")}
@@ -72,7 +72,7 @@
         <defs><radialGradient id="cg" cx="50%" cy="40%"><stop offset="0" stop-color="#14305c"/><stop offset="1" stop-color="#071730"/></radialGradient></defs>
         <circle cx="100" cy="100" r="96" fill="url(#cg)" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
         <g id="ticks"></g>
-        <text x="100" y="64" text-anchor="middle" fill="#9fb2cf" font-size="11" font-family="Montserrat" font-weight="800" font-style="italic">365 RADAR</text>
+        <text x="100" y="64" text-anchor="middle" fill="#9fb2cf" font-size="11" font-family="Montserrat" font-weight="800" font-style="italic">365 KHABAR</text>
         <line class="hand hand--h" x1="100" y1="108" x2="100" y2="56" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
         <line class="hand hand--m" x1="100" y1="112" x2="100" y2="34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
         <g class="hand hand--s"><line x1="100" y1="120" x2="100" y2="24" stroke="#3aa8ff" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="120" r="4" fill="#3aa8ff"/></g>
@@ -88,7 +88,7 @@
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Меню" aria-hidden="true">
     <div class="drawer__head">
-      <a class="logo" href="index.html"><img class="logo__img" src="images/logo-365-sport-radar.png" alt="365 Sport Radar" width="1044" height="316"></a>
+      <a class="logo" href="index.html"><img class="logo__img" src="images/logo-365-sport-khabar.svg" alt="365 Sport Khabar" width="3126" height="957"></a>
       <button class="icon-btn" data-close="drawer" aria-label="Закрыть">${I.close}</button>
     </div>
     <nav class="drawer__nav">
@@ -128,21 +128,21 @@
     <div class="container">
       <div class="footer__in">
         <div>
-          <a class="logo" href="index.html"><img class="logo__img" src="images/logo-365-sport-radar.png" alt="365 Sport Radar" width="1044" height="316"></a>
+          <a class="logo" href="index.html"><img class="logo__img" src="images/logo-365-sport-khabar.svg" alt="365 Sport Khabar" width="3126" height="957"></a>
           <p class="footer__about">Спортивный портал Таджикистана: футбол, ММА, турниры и видео. Новости, которые двигаются так же быстро, как игра.</p>
         </div>
         <div><h4>Разделы</h4><ul class="footer__links">${NAV.map(n => `<li><a href="${href(n.key)}">${n.label}</a></li>`).join("")}</ul></div>
         <div><h4>Турниры</h4><ul class="footer__links">${TOURNAMENTS.map(t => `<li><button data-search="${esc(t.q)}">${t.name}</button></li>`).join("")}</ul></div>
       </div>
-      <div class="footer__big">SPORT RADAR</div>
+      <div class="footer__big">SPORT KHABAR</div>
     </div>
     <div class="container footer__bottom">
-      <span>© ${new Date().getFullYear()} 365 Sport Radar. Все права защищены.</span>
+      <span>© ${new Date().getFullYear()} 365 Sport Khabar. Все права защищены.</span>
       <span class="footer__legal"><a href="about.html">О проекте</a><a href="contacts.html">Контакты</a><a href="privacy.html">Политика конфиденциальности</a></span>
     </div>
   </footer>`;
 
-  const preloader = `<div class="preloader" id="preloader"><div class="radar"><i class="radar__sweep"></i><i class="radar__blip"></i><i class="radar__blip"></i></div><img class="preloader__img" src="images/logo-365-sport-radar.png" alt="365 Sport Radar"></div>`;
+  const preloader = `<div class="preloader" id="preloader"><div class="radar"><i class="radar__sweep"></i><i class="radar__blip"></i><i class="radar__blip"></i></div><img class="preloader__img" src="images/logo-365-sport-khabar.svg" alt="365 Sport Khabar"></div>`;
 
   const head = document.getElementById("site-header");
   const foot = document.getElementById("site-footer");

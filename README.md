@@ -1,4 +1,4 @@
-# 365 Sport Radar — sportkhabar.com
+# 365 Sport Khabar — sportkhabar.com
 
 Статический сайт спортивных новостей. Любой коммит в ветку `main` автоматически заливается на хостинг (GitHub Actions → FTPS, файл `.github/workflows/deploy.yml`).
 

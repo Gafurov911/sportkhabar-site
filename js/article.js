@@ -7,7 +7,7 @@
   const root = $("#article");
 
   if (idx === -1) {
-    document.title = "Материал не найден — 365 Sport Radar";
+    document.title = "Материал не найден — 365 Sport Khabar";
     root.innerHTML = `<section class="container not-found"><h1>404</h1><h2>Материал не найден</h2><p style="color:var(--muted);margin:14px 0 26px">Возможно, ссылка устарела. Загляните в свежую ленту.</p><a class="btn btn--red" href="index.html">На главную</a></section>`;
     ST.setActiveNav("all");
     return;
@@ -20,7 +20,7 @@
   const upcoming = (ST.events || []).slice(0, 5);
   const initials = p.author.split(" ").map(w => w[0]).join("").slice(0, 2);
 
-  document.title = p.title + " — 365 Sport Radar";
+  document.title = p.title + " — 365 Sport Khabar";
   const md = $('meta[name="description"]'); if (md) md.content = p.lead;
 
   const titleWords = esc(p.title).split(" ").map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
