@@ -9,13 +9,13 @@
   <link rel="icon" href="images/favicon.png" type="image/png">
 
   <!-- Стили (папка css/) -->
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/header.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/fonts.css?v=20261201b">
+  <link rel="stylesheet" href="css/base.css?v=20261201b">
+  <link rel="stylesheet" href="css/animations.css?v=20261201b">
+  <link rel="stylesheet" href="css/header.css?v=20261201b">
+  <link rel="stylesheet" href="css/components.css?v=20261201b">
+  <link rel="stylesheet" href="css/home.css?v=20261201b">
+  <link rel="stylesheet" href="css/mobile.css?v=20261201b">
 </head>
 <body data-page="home">
 
@@ -68,14 +68,16 @@
   <div id="site-footer"></div>
 
   <!-- Данные и скрипты (папки data/ и js/) -->
-  <script src="data/posts.js"></script>
-  <script src="data/news.js"></script>
-  <script src="data/archive.js"></script>
-  <script src="data/events.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/clock.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/home.js"></script>
+  <!-- Скрипты подключаются с версией, чтобы браузер не показывал старые копии.
+       Данные (data/) обновляются каждые 5 минут, код — при смене VERSION. -->
+  <script>
+    (function () {
+      var VERSION = "20261201b";
+      var T = Math.floor(Date.now() / 300000);
+      var data = ["posts", "news", "archive", "events"].map(function (f) { return "data/" + f + ".js?t=" + T; });
+      var code = ["utils", "layout", "clock", "ui", "home"].map(function (f) { return "js/" + f + ".js?v=" + VERSION; });
+      data.concat(code).forEach(function (src) { document.write('<script src="' + src + '"><\/script>'); });
+    })();
+  </script>
 </body>
 </html>
