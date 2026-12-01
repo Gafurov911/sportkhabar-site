@@ -140,6 +140,9 @@
 .footer__links a, .footer__links button { color: rgba(255,255,255,.8); font-size: 15px; transition: color .2s, padding .3s var(--ease); }
 .footer__links a:hover, .footer__links button:hover { color: var(--red-2); padding-left: 6px; }
 .footer__bottom { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 20px; color: var(--dim); font-size: 13px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer__legal { display: flex; gap: 8px 22px; flex-wrap: wrap; }
+.footer__legal a { transition: color .2s; }
+.footer__legal a:hover { color: #fff; }
 .footer__big {
   font-family: var(--font-head); font-style: italic; font-weight: 900;
   font-size: clamp(44px, 10.5vw, 170px); line-height: .8; letter-spacing: -.04em;

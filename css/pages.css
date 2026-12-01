@@ -21,9 +21,6 @@
 .contact-card__l { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
 .contact-card__v { font-family: var(--font-head); font-weight: 800; font-size: 20px; word-break: break-all; }
 
-.footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
-.footer__legal a:hover { color: #fff; }
-
 @media (max-width: 760px) {
   .info { padding-top: 28px; }
   .info__body { font-size: 16px; }
