@@ -48,11 +48,29 @@ function badge(name, size) {
   const ink = luminance(t.c1) > 0.62 ? (luminance(t.c2) < 0.5 ? t.c2 : "#061228") : "#fff";
   return `<div class="badge" style="--s:${size}px;--c1:${t.c1};--c2:${t.c2};color:${ink}"><span>${esc(t.code)}</span></div>`;
 }
-function corner(name, size, color) {
-  const ini = String(name).split(/\s+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase();
-  return `<div class="badge badge--fighter" style="--s:${size}px;--c1:${color};--c2:#fff;color:#fff"><span>${esc(ini)}</span></div>`;
+/* ---------- бои: полосы «ИМЯ VS ИМЯ» с датой и местом ---------- */
+// more: ["19 декабря: Наботов — Варданян, FNC 36", "Бивол — Смит, 12 дек."] или [{ a, b, note }]
+function bouts(s) {
+  const list = [{ a: s.a, b: s.b, note: s.note, main: true }];
+  for (const m of s.more || []) {
+    if (m && typeof m === "object") { list.push({ a: m.a, b: m.b, note: m.note || s.note }); continue; }
+    const r = String(m).match(/^(?:(.+?):\s*)?(.+?)\s+[—–-]\s+(.+?)(?:,\s*(.+))?$/);
+    if (!r) continue;
+    const note = [r[1], r[4]].filter(Boolean).join(" · ");
+    list.push({ a: r[2], b: r[3], note: note || s.note }); // без своей даты — тот же вечер
+  }
+  return list.slice(0, 4);
 }
-const RED = "#E8112D", BLUE = "#1E88FF";
+function bout(f, h) {
+  return `<div class="bout${f.main ? " bout--main" : ""}" style="--h:${h}px">
+    ${f.note ? `<div class="bout-pill">${esc(f.note)}</div>` : ""}
+    <div class="bout-row">
+      <span class="bout-n bout-n--a fitw">${esc(f.a)}</span>
+      <span class="bout-vs">VS</span>
+      <span class="bout-n fitw">${esc(f.b)}</span>
+    </div>
+  </div>`;
+}
 
 /* ---------- постеры: полная версия (в статью и для соцсетей) ---------- */
 function posterBody(p, s) {
@@ -64,14 +82,11 @@ function posterBody(p, s) {
     </div>
     ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}`;
 
-  if (s.type === "fight") return `
-    <div class="score">
-      <div class="side">${corner(s.a, 180, RED)}<b>${esc(s.a)}</b></div>
-      <div class="num num--vs">VS</div>
-      <div class="side">${corner(s.b, 180, BLUE)}<b>${esc(s.b)}</b></div>
-    </div>
-    ${s.more && s.more.length ? `<div class="more">${s.more.slice(0, 3).map(esc).join("<i>·</i>")}</div>` : ""}
-    ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}`;
+  if (s.type === "fight") {
+    const list = bouts(s);
+    const h = Math.min(list.length === 1 ? 230 : 150, Math.floor(500 / list.length));
+    return `<div class="bouts">${list.map(f => bout(f, h)).join("")}</div>`;
+  }
 
   if (s.type === "fixtures") {
     const count = (s.days || []).reduce((n, d) => n + (d.day ? 1 : 0) + (d.matches || []).length, 0);
@@ -104,7 +119,7 @@ function posterBody(p, s) {
 /* ---------- обложка: без мелкого текста (карточки и слайдер) ---------- */
 function coverBody(p, s) {
   if (s.type === "score") return `<div class="cv">${badge(s.home, 200)}<div class="num">${esc(s.score)}</div>${badge(s.away, 200)}</div>`;
-  if (s.type === "fight") return `<div class="cv">${corner(s.a, 190, RED)}<div class="num num--vs">VS</div>${corner(s.b, 190, BLUE)}</div>`;
+  if (s.type === "fight") return `<div class="cv cv--fight">${bout({ a: s.a, b: s.b, note: s.note, main: true }, 210)}</div>`;
   if (s.type === "fixtures") {
     // на обложку — главные пары (main), иначе первые четыре матча
     const ms = (s.main && s.main.length ? s.main : (s.days || []).flatMap(d => d.matches || [])).slice(0, 4);
@@ -150,6 +165,35 @@ function page(p, s, mode) {
   .crest img { position: absolute; left: 4%; top: 4%; width: 92%; height: 92%; object-fit: contain;
     filter: drop-shadow(0 calc(var(--s) * .05) calc(var(--s) * .08) rgba(0,0,0,.55)); }
   .badge--fighter span { font-size: calc(var(--s) * .36); }
+
+  /* бои */
+  .bouts { width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .bout { position: relative; height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 -48px; padding: 0 60px;
+    background: linear-gradient(90deg, rgba(30,136,255,0) 0%, rgba(20,70,150,.55) 18%, #1d6fd6 50%, rgba(20,70,150,.55) 82%, rgba(30,136,255,0) 100%); }
+  .bout::before, .bout::after { content: ""; position: absolute; left: 6%; right: 6%; height: 2px;
+    background: linear-gradient(90deg, transparent, #2BB9C4 30%, #5ED65C 50%, #2BB9C4 70%, transparent); opacity: .7; }
+  .bout::before { top: 0; } .bout::after { bottom: 0; }
+  .bout--main { background: linear-gradient(90deg, rgba(30,136,255,0) 0%, rgba(20,80,170,.65) 16%, #2386f0 50%, rgba(20,80,170,.65) 84%, rgba(30,136,255,0) 100%); }
+  .bout-pill { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+    font-weight: 800; font-size: calc(var(--h) * .14 + 6px); letter-spacing: .06em; text-transform: uppercase; color: #061228;
+    padding: .28em 1.1em; border-radius: 999px; background: linear-gradient(90deg, #5ED65C, #2BB9C4);
+    box-shadow: 0 0 0 3px #061228, 0 8px 22px -6px rgba(94,214,92,.8); }
+  .bout-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: calc(var(--h) * .16);
+    margin-top: calc(var(--h) * .1); }
+  .bout-n { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.01em; line-height: 1;
+    font-size: calc(var(--h) * .4); white-space: nowrap; overflow: hidden; padding: .08em .22em;
+    background: linear-gradient(180deg, #ffffff 30%, #cfe4ff 70%, #9cc8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 0 rgba(6,18,40,.55)) drop-shadow(0 0 18px rgba(43,185,196,.45)); }
+  .bout-n--a { text-align: right; }
+  .bout-vs { font-weight: 900; font-style: italic; font-size: calc(var(--h) * .44); line-height: 1; padding: 0 .06em;
+    background: linear-gradient(180deg, #9ff59c, #5ED65C 45%, #2BB9C4); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(94,214,92,.7)); }
+  .cv--fight { left: 0; right: 0; padding: 0; }
+  /* текст в центральных ~780px: карточки показывают только середину картинки */
+  .cv--fight .bout { width: 100%; margin: 0; padding: 0 215px; }
+  .m-slide .cv.cv--fight { left: 560px; right: -30px; top: 30px; transform: none; padding: 0; }
+  .m-slide .cv.cv--fight .bout { --h: 170px !important; padding: 0 40px; }
 
   .score { display: flex; align-items: center; gap: 46px; }
   .side { width: 330px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
@@ -202,11 +246,27 @@ function page(p, s, mode) {
         <div class="foot">sportkhabar.com</div>
       </div>`}
   <script>
+   window.__ready = document.fonts.ready.then(() => {
+    // плашка с датой: не шире 86% полосы
+    document.querySelectorAll(".bout-pill").forEach(p => {
+      let size = parseFloat(getComputedStyle(p).fontSize);
+      const cs = getComputedStyle(p.parentElement);
+      const room = p.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      while (p.offsetWidth > room * .9 && size > 12) { size -= 1; p.style.fontSize = size + "px"; }
+    });
+    // имена бойцов: уменьшаем, пока не влезут в свою половину
+    document.querySelectorAll(".bout").forEach(b => {
+      const ns = b.querySelectorAll(".fitw");
+      let size = parseFloat(getComputedStyle(ns[0]).fontSize);
+      const over = () => [...ns].some(n => n.scrollWidth > n.clientWidth + 1);
+      while (over() && size > 18) { size -= 2; ns.forEach(n => n.style.fontSize = size + "px"); }
+    });
     // длинный заголовок: уменьшаем, пока не влезет в 4 строки
     document.querySelectorAll(".fit").forEach(el => {
       let size = 64;
       while (el.scrollHeight > el.clientHeight + 2 && size > 34) { size -= 2; el.style.fontSize = size + "px"; el.style.maxHeight = (size * 1.08 * 4) + "px"; }
     });
+   });
   </script></body></html>`;
 }
 
@@ -307,7 +367,7 @@ async function run(POSTS) {
       // через файл, чтобы Chrome подгрузил локальные шрифты, логотип и фон
       fs.writeFileSync(TMP, page(p, s, mode));
       await tab.goto("file://" + TMP, { waitUntil: "load" });
-      await tab.evaluate(() => document.fonts.ready);
+      await tab.evaluate(() => window.__ready || document.fonts.ready); // шрифты загружены, тексты подогнаны
       await tab.screenshot({ path: out, type: "jpeg", quality: 86 });
       made++;
     }
