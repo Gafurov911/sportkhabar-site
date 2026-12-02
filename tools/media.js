@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Картинки к постам — автоматически при публикации (вызывает tools/build.js)
+   --------------------------------------------------------------------------
+   Для каждого поста, у которого нет своего фото (image = images/covers/*.svg):
+     • photo: "Old Trafford" или "File:….jpg" — свободное фото с Wikimedia
+                              Commons (скачивается с подписью автора и лицензией);
+     • poster: { … }        — фирменный постер (счёт, расписание, бой);
+     • ничего не указано    — постер-заголовок из названия поста.
+   Готовые файлы: images/auto/<id>-….jpg, их список — data/media.js
+   (подменяет image/figure у постов на сайте). Свой файл в image всегда главнее.
+   Нужны Chrome и puppeteer-core; без них шаг пропускается.
+   ========================================================================== */
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const { team } = require("./teams");
+
+const ROOT = path.join(__dirname, "..");
+const OUT = path.join(ROOT, "images", "auto");
+// версия шаблона = содержимое media.js и teams.js: правка дизайна сама перерисует постеры
+const TPL_VERSION = crypto.createHash("sha1").update(fs.readFileSync(__filename) + fs.readFileSync(path.join(__dirname, "teams.js"))).digest("hex");
+const W = 1200, H = 675;
+const TMP = path.join(OUT, ".render.html");
+const UA = "SportKhabarBot/1.0 (https://sportkhabar.com; info@sportkhabar.com)";
+const FREE = /^(cc0|cc[- ]by(-sa)?[- ]\d|public domain|pd|attribution)/i;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hash = o => crypto.createHash("sha1").update(TPL_VERSION + JSON.stringify(o)).digest("hex").slice(0, 8);
+const isCover = img => !img || /^images\/covers\//.test(img);
+const file = p => "file://" + path.join(ROOT, p);
+const CATS = { football: "Футбол", mma: "ММА", boxing: "Бокс", other: "Спорт" };
+const BG = { football: "covers/football-1.svg", mma: "covers/mma-1.svg", boxing: "covers/mma-2.svg", other: "covers/news-1.svg" };
+
+/* ---------- элементы ---------- */
+function luminance(hex) {
+  const v = parseInt(hex.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+function badge(name, size) {
+  const t = team(name);
+  const ink = luminance(t.c1) > 0.62 ? (luminance(t.c2) < 0.5 ? t.c2 : "#061228") : "#fff";
+  return `<div class="badge" style="--s:${size}px;--c1:${t.c1};--c2:${t.c2};color:${ink}"><span>${esc(t.code)}</span></div>`;
+}
+function corner(name, size, color) {
+  const ini = String(name).split(/\s+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase();
+  return `<div class="badge badge--fighter" style="--s:${size}px;--c1:${color};--c2:#fff;color:#fff"><span>${esc(ini)}</span></div>`;
+}
+const RED = "#E8112D", BLUE = "#1E88FF";
+
+/* ---------- постеры: полная версия (в статью и для соцсетей) ---------- */
+function posterBody(p, s) {
+  if (s.type === "score") return `
+    <div class="score">
+      <div class="side">${badge(s.home, 190)}<b>${esc(s.home)}</b></div>
+      <div class="num">${esc(s.score)}</div>
+      <div class="side">${badge(s.away, 190)}<b>${esc(s.away)}</b></div>
+    </div>
+    ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}`;
+
+  if (s.type === "fight") return `
+    <div class="score">
+      <div class="side">${corner(s.a, 180, RED)}<b>${esc(s.a)}</b></div>
+      <div class="num num--vs">VS</div>
+      <div class="side">${corner(s.b, 180, BLUE)}<b>${esc(s.b)}</b></div>
+    </div>
+    ${s.more && s.more.length ? `<div class="more">${s.more.slice(0, 3).map(esc).join("<i>·</i>")}</div>` : ""}
+    ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}`;
+
+  if (s.type === "fixtures") {
+    const rows = [];
+    for (const d of s.days || []) {
+      if (d.day) rows.push(`<div class="fx-day">${esc(d.day)}</div>`);
+      for (const [h, a, t] of d.matches || []) rows.push(`
+        <div class="fx">
+          <span class="fx-t fx-t--h">${esc(h)}</span>${badge(h, 40)}
+          <span class="fx-time">${esc(t || "—")}</span>
+          ${badge(a, 40)}<span class="fx-t">${esc(a)}</span>
+        </div>`);
+    }
+    const two = rows.length > 12;
+    const n = two ? Math.ceil(rows.length / 2) : rows.length;
+    const rh = Math.min(two ? 62 : 56, Math.floor((s.title ? 420 : 480) / n)); // высота строки под количество матчей
+    return `${s.title ? `<div class="fx-title">${esc(s.title)}</div>` : ""}
+      <div class="fx-list${two ? " fx-list--two" : ""}" style="--rows:${n};--rh:${rh}px">${rows.join("")}</div>`;
+  }
+
+  // заголовок
+  return `
+    <div class="head">
+      ${s.kicker ? `<div class="kicker">${esc(s.kicker)}</div>` : ""}
+      <div class="head-t fit">${esc(s.title || p.title)}</div>
+    </div>`;
+}
+
+/* ---------- обложка: без мелкого текста (карточки и слайдер) ---------- */
+function coverBody(p, s) {
+  if (s.type === "score") return `<div class="cv">${badge(s.home, 200)}<div class="num">${esc(s.score)}</div>${badge(s.away, 200)}</div>`;
+  if (s.type === "fight") return `<div class="cv">${corner(s.a, 190, RED)}<div class="num num--vs">VS</div>${corner(s.b, 190, BLUE)}</div>`;
+  if (s.type === "fixtures") {
+    const ms = (s.days || []).flatMap(d => d.matches || []).slice(0, 4);
+    return `<div class="cv cv--col"><div class="cv-league">${esc(s.league || CATS[p.category])}</div>
+      <div class="cv-pairs">${ms.map(([h, a]) => `<div class="pair">${badge(h, 84)}${badge(a, 84)}</div>`).join("")}</div></div>`;
+  }
+  return `<div class="cv cv--col"><img class="cv-logo" src="${file("images/logo-365-sport-khabar.svg")}"><div class="cv-league">${esc(s.kicker || CATS[p.category])}</div></div>`;
+}
+
+function page(p, s, mode) {
+  const font = f => file("fonts/" + f);
+  const league = s.league || CATS[p.category];
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face { font-family: M; src: url("${font("montserrat-cyrillic-wght-normal.woff2")}"); font-weight: 100 900; unicode-range: U+0400-045F, U+2116; }
+  @font-face { font-family: M; src: url("${font("montserrat-latin-wght-normal.woff2")}"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: M; src: url("${font("montserrat-cyrillic-wght-italic.woff2")}"); font-weight: 100 900; font-style: italic; unicode-range: U+0400-045F, U+2116; }
+  @font-face { font-family: M; src: url("${font("montserrat-latin-wght-italic.woff2")}"); font-weight: 100 900; font-style: italic; unicode-range: U+0000-00FF, U+2000-206F; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: ${W}px; height: ${H}px; overflow: hidden; }
+  body { font-family: M, sans-serif; color: #fff; position: relative;
+    background: url("${file("images/" + BG[p.category])}") center / cover, #061228; }
+  body::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(6,18,40,.15), rgba(6,18,40,.75) 80%); }
+  .wrap { position: absolute; inset: 0; padding: 40px 48px; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { height: 54px; }
+  .pill { font-weight: 800; font-size: 22px; letter-spacing: .04em; text-transform: uppercase;
+    padding: 8px 22px; border-radius: 999px; background: linear-gradient(90deg,#1E88FF,#2BB9C4); box-shadow: 0 8px 24px -8px rgba(30,136,255,.9); }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; }
+  .foot { display: flex; justify-content: flex-end; font-weight: 700; font-size: 18px; color: rgba(255,255,255,.55); letter-spacing: .06em; }
+
+  .badge { width: var(--s); height: var(--s); border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c1) 80%, #fff), var(--c1) 55%, color-mix(in srgb, var(--c1) 70%, #000));
+    border: calc(var(--s) * .055) solid var(--c2);
+    box-shadow: 0 0 0 calc(var(--s) * .03) rgba(255,255,255,.18), 0 calc(var(--s) * .12) calc(var(--s) * .3) -.1em rgba(0,0,0,.7); }
+  .badge span { font-weight: 900; font-style: italic; font-size: calc(var(--s) * .3); letter-spacing: .02em; }
+  .badge--fighter { border-width: calc(var(--s) * .04); }
+  .badge--fighter span { font-size: calc(var(--s) * .36); }
+
+  .score { display: flex; align-items: center; gap: 46px; }
+  .side { width: 330px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .side b { font-weight: 800; font-size: 32px; text-align: center; line-height: 1.15; }
+  .num { font-weight: 900; font-style: italic; font-size: 128px; line-height: 1; letter-spacing: -.02em;
+    text-shadow: 0 6px 40px rgba(30,136,255,.6); white-space: nowrap; }
+  .num--vs { font-size: 96px; background: linear-gradient(90deg,#1E88FF,#5ED65C); -webkit-background-clip: text; color: transparent; text-shadow: none; }
+  .note { margin-top: 26px; font-weight: 700; font-size: 26px; color: rgba(255,255,255,.8); }
+  .more { margin-top: 26px; font-weight: 700; font-size: 22px; color: rgba(255,255,255,.75); }
+  .more i { font-style: normal; margin: 0 14px; color: #2BB9C4; }
+
+  .fx-title { font-weight: 900; font-style: italic; font-size: 40px; text-transform: uppercase; margin-bottom: 14px; align-self: center; }
+  .fx-list { width: 900px; display: grid; grid-template-rows: repeat(var(--rows), var(--rh));
+    background: rgba(6,18,40,.62); border: 1px solid rgba(43,185,196,.35); border-radius: 22px; padding: 10px 26px; }
+  .fx-list--two { width: 100%; grid-auto-flow: column; grid-template-columns: 1fr 1fr; column-gap: 34px; }
+  .fx { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: min(26px, calc(var(--rh) * .48)); min-height: 0; }
+  .fx .badge { --s: min(46px, calc(var(--rh) * .78)) !important; }
+  .fx + .fx { border-top: 1px solid rgba(255,255,255,.08); }
+  .fx-t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fx-t--h { text-align: right; }
+  .fx-time { font-weight: 900; font-size: 20px; padding: 5px 14px; border-radius: 10px; background: #0F4FB8; min-width: 86px; text-align: center; }
+  .fx-day { display: flex; align-items: flex-end; padding-bottom: 6px; font-weight: 900; font-style: italic; font-size: min(22px, calc(var(--rh) * .42)); color: #5ED65C; text-transform: uppercase; letter-spacing: .04em; }
+  .fx-list--two .fx { font-size: min(21px, calc(var(--rh) * .42)); gap: 10px; }
+  .fx-list--two .fx .badge { --s: min(40px, calc(var(--rh) * .7)) !important; }
+
+  .head { align-self: stretch; }
+  .kicker { display: inline-block; font-weight: 800; font-size: 22px; color: #5ED65C; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+  .head-t { font-weight: 900; font-size: 64px; line-height: 1.08; max-height: calc(64px * 1.08 * 4); overflow: hidden; }
+  .head::after { content: ""; display: block; width: 90px; height: 6px; border-radius: 6px; margin-top: 26px; background: linear-gradient(90deg,#1E88FF,#5ED65C); }
+
+  .cv { position: absolute; left: 0; right: 0; top: 70px; height: 300px; display: flex; align-items: center; justify-content: center; gap: 34px; }
+  .cv .num { font-size: 120px; }
+  .cv--col { flex-direction: column; gap: 22px; }
+  .cv-league { font-weight: 900; font-style: italic; font-size: 64px; text-transform: uppercase; letter-spacing: .01em; text-shadow: 0 6px 30px rgba(0,0,0,.6); text-align: center; max-width: 900px; line-height: 1; }
+  .cv-pairs { display: flex; gap: 34px; }
+  .pair { display: flex; }
+  .pair .badge + .badge { margin-left: -8px; }
+  .cv-logo { height: 120px; }
+  /* слайдер: картинка справа, слева место для заголовка */
+  .m-slide .cv { left: 690px; right: 0; top: 0; height: 330px; transform: scale(.6); }
+  </style></head><body>${mode === "cover"
+    ? coverBody(p, s)
+    : mode === "slide"
+    ? `<div class="m-slide">${coverBody(p, s)}</div>`
+    : `<div class="wrap">
+        <div class="top"><img class="logo" src="${file("images/logo-365-sport-khabar.svg")}"><div class="pill">${esc(league)}</div></div>
+        <div class="main">${posterBody(p, s)}</div>
+        <div class="foot">sportkhabar.com</div>
+      </div>`}
+  <script>
+    // длинный заголовок: уменьшаем, пока не влезет в 4 строки
+    document.querySelectorAll(".fit").forEach(el => {
+      let size = 64;
+      while (el.scrollHeight > el.clientHeight + 2 && size > 34) { size -= 2; el.style.fontSize = size + "px"; el.style.maxHeight = (size * 1.08 * 4) + "px"; }
+    });
+  </script></body></html>`;
+}
+
+/* ---------- Wikimedia Commons ---------- */
+// photo: "File:Имя.jpg" — точный файл; photo: "Old Trafford" — поиск: берётся первый файл,
+// в названии которого есть все слова запроса, со свободной лицензией и шириной от 1000 px
+const strip = v => String(v || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const api = q => fetch("https://commons.wikimedia.org/w/api.php?format=json&" + q, { headers: { "User-Agent": UA } })
+  .then(r => { if (!r.ok) throw new Error("Commons API " + r.status); return r.json(); });
+const INFO = "prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1600";
+
+function usable(page) {
+  const info = page && page.imageinfo && page.imageinfo[0];
+  if (!info || !/^image\/(jpeg|png|webp)$/.test(info.mime) || info.width < 1000) return null;
+  const m = info.extmetadata || {};
+  const lic = strip(m.LicenseShortName && m.LicenseShortName.value);
+  if (!FREE.test(lic) || /\b(nc|nd)\b/i.test(lic)) return null;
+  return { info, lic, author: strip(m.Artist && m.Artist.value) || "неизвестен" };
+}
+
+async function commons(query) {
+  let pick;
+  if (/^(File|Файл):/i.test(query)) {
+    const name = "File:" + String(query).replace(/^(File|Файл):/i, "");
+    const r = await api(INFO + "&action=query&titles=" + encodeURIComponent(name));
+    pick = usable(Object.values(r.query.pages)[0]);
+    if (!pick) throw new Error("файл не найден или лицензия/размер не подходят");
+  } else {
+    const words = String(query).toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    const r = await api(INFO + "&action=query&generator=search&gsrnamespace=6&gsrlimit=25&gsrsearch=" + encodeURIComponent(query));
+    const pages = Object.values((r.query && r.query.pages) || {}).sort((a, b) => a.index - b.index);
+    for (const pg of pages) {
+      const t = pg.title.toLowerCase().replace(/[_-]/g, " ");
+      if (!words.every(w => t.includes(w))) continue;
+      if ((pick = usable(pg))) break;
+    }
+    if (!pick) throw new Error("подходящее свободное фото не найдено");
+  }
+  const img = await fetch(pick.info.thumburl || pick.info.url, { headers: { "User-Agent": UA } });
+  if (!img.ok) throw new Error("скачивание " + img.status);
+  return {
+    buf: Buffer.from(await img.arrayBuffer()),
+    credit: { text: `Фото: ${pick.author.slice(0, 80)} / Wikimedia Commons, ${pick.lic}`, url: pick.info.descriptionurl }
+  };
+}
+
+/* ---------- главное ---------- */
+async function run(POSTS) {
+  let puppeteer;
+  try { puppeteer = require("puppeteer-core"); }
+  catch { console.log("Картинки: puppeteer-core не установлен — шаг пропущен"); return null; }
+  const exe = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(f => fs.existsSync(f));
+  if (!exe) { console.log("Картинки: Chrome не найден — шаг пропущен"); return null; }
+
+  fs.mkdirSync(OUT, { recursive: true });
+  const browser = await puppeteer.launch({ executablePath: exe, args: ["--no-sandbox", "--allow-file-access-from-files"] });
+  const tab = await browser.newPage();
+  await tab.setViewport({ width: W, height: H });
+
+  const keep = new Set();
+  const media = {};
+  const shot = async (p, s, mode) => {
+    const name = `${p.id}-${mode}-${hash({ s, c: p.category, t: s.type === "headline" ? p.title : "" })}.jpg`;
+    keep.add(name);
+    const out = path.join(OUT, name);
+    if (!fs.existsSync(out)) {
+      // через файл, чтобы Chrome подгрузил локальные шрифты, логотип и фон
+      fs.writeFileSync(TMP, page(p, s, mode));
+      await tab.goto("file://" + TMP, { waitUntil: "load" });
+      await tab.evaluate(() => document.fonts.ready);
+      await tab.screenshot({ path: out, type: "jpeg", quality: 86 });
+      made++;
+    }
+    return "images/auto/" + name;
+  };
+  let made = 0, photos = 0;
+  const seen = new Set();
+
+  for (const p of POSTS) {
+    if (!p || !p.id || seen.has(p.id)) continue;
+    seen.add(p.id);
+    if (!isCover(p.image)) continue; // своё фото владельца — ничего не генерируем
+    const m = {};
+    const s = p.poster || { type: "headline" };
+    try {
+      {
+        if (p.photo) {
+          const key = `${p.id}-photo-${hash(p.photo)}`;
+          const out = path.join(OUT, key + ".jpg"), meta = path.join(OUT, key + ".json");
+          keep.add(key + ".jpg"); keep.add(key + ".json");
+          try {
+            if (!fs.existsSync(out) || !fs.existsSync(meta)) {
+              const r = await commons(p.photo);
+              fs.writeFileSync(out, r.buf); fs.writeFileSync(meta, JSON.stringify(r.credit));
+              photos++;
+            }
+            m.image = "images/auto/" + key + ".jpg";
+            m.credit = JSON.parse(fs.readFileSync(meta, "utf8"));
+          } catch (e) { console.log(`  ! фото ${p.id}: ${e.message} — будет постер`); }
+        }
+        if (!m.image) {
+          m.image = await shot(p, s, "cover");
+          m.slide = await shot(p, s, "slide"); // слайдер и шапка статьи: рисунок справа
+        }
+      }
+      if (s.type !== "headline") {
+        const poster = await shot(p, s, "poster");
+        if (!p.figure) m.figure = poster;
+        m.og = poster;
+      } else if (!m.credit) {
+        m.og = await shot(p, s, "poster");
+      }
+    } catch (e) { console.log(`  ! ${p.id}: ${e.message}`); }
+    if (Object.keys(m).length) media[p.id] = m;
+  }
+  await browser.close();
+
+  // убираем старые файлы, которые больше не нужны
+  for (const f of fs.readdirSync(OUT)) if (!keep.has(f)) fs.rmSync(path.join(OUT, f));
+
+  fs.writeFileSync(path.join(ROOT, "data", "media.js"),
+    "/* Создаётся автоматически (tools/media.js) — не править вручную */\nwindow.MEDIA = " + JSON.stringify(media) + ";\n" +
+    "(window.POSTS || []).forEach(function (p) { var m = window.MEDIA[p.id]; if (!m) return;\n" +
+    "  if (m.image) p.image = m.image; if (m.slide) p.slide = m.slide; if (m.figure) p.figure = m.figure; if (m.credit) p.credit = m.credit; });\n");
+  console.log(`Картинки: новых постеров ${made}, фото с Commons ${photos}, всего постов с картинками ${Object.keys(media).length}`);
+  return media;
+}
+
+module.exports = { run, page };

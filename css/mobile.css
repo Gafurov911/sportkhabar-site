@@ -45,6 +45,8 @@
   .hero__box { height: 430px; border-radius: 0; }
   .slide__content { padding: 64px 18px 0; }
   .slide__title { font-size: 27px; margin-top: 10px; }
+  /* авто-обложка на телефоне: рисунок под заголовком */
+  .slide__img--auto img { position: relative; top: 40%; height: 75%; object-position: 50% 0; }
   .slide__title::after { width: 56px; height: 3px; margin-top: 14px; }
   .slide__lead { display: none; }
   .slide__cta { display: none; }

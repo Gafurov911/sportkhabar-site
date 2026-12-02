@@ -33,7 +33,7 @@
 
   root.innerHTML = `
     <section class="a-hero">
-      <div class="a-hero__img" id="heroImg"><img src="${p.image}" alt=""></div>
+      <div class="a-hero__img" id="heroImg"><picture>${p.slide ? `<source media="(min-width: 761px)" srcset="${esc(p.slide)}">` : ""}<img src="${p.image}" alt=""></picture></div>
       <div class="container a-hero__in">
         <div class="crumbs"><a href="index.html">Главная</a>›<a href="index.html#${p.category}">${CATS[p.category].label}</a>›<span>${p.type === "article" ? "Статья" : "Новость"}</span></div>
         <div style="display:flex;gap:8px;margin-bottom:16px">${ST.tagHtml(p.category)}${p.video ? `<span class="tag tag--ghost">${I.playSolid} Видео</span>` : ""}</div>
@@ -65,6 +65,7 @@
       <article>
         <p class="a-lead reveal">${esc(p.lead)}</p>
         ${p.figure ? `<figure class="a-figure reveal"><img src="${esc(p.figure)}" alt="${esc(p.title)}" loading="lazy"></figure>` : ""}
+        ${p.credit ? `<p class="a-credit"><a href="${esc(p.credit.url)}" target="_blank" rel="noopener">${esc(p.credit.text)}</a></p>` : ""}
         <div class="a-body" id="aBody">${body}</div>
         <div class="a-tags">${(p.tags || []).map(t => `<button class="chip" data-search="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
         <nav class="pn">

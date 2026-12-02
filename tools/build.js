@@ -2,6 +2,7 @@
    Сборка для поисковиков: node tools/build.js
    --------------------------------------------------------------------------
    Из data/*.js создаёт:
+     images/auto/    — картинки к постам без своего фото (tools/media.js)
      news/<id>.html  — отдельная страница каждой статьи: текст, заголовок,
                        описание, Open Graph и разметка NewsArticle прямо в HTML
      sitemap.xml     — карта сайта для Google
@@ -36,7 +37,13 @@ const MONTHS = ["января", "февраля", "марта", "апреля", 
 const human = d => { const [y, m, day] = d.slice(0, 10).split("-"); return `${+day} ${MONTHS[m - 1]} ${y}` + (d.length > 10 ? ", " + d.slice(11, 16) : ""); };
 const url = p => `${SITE}/news/${p.id}.html`;
 // соцсети не показывают SVG — для превью берём фирменную обложку, пока нет фото
-const shareImg = p => (/\.(jpe?g|png|webp)$/i.test(p.image) ? SITE + "/" + p.image.replace(/^\//, "") : COVER);
+const abs = f => SITE + "/" + f.replace(/^\//, "");
+let MEDIA = {};
+const shareImg = p => {
+  const m = MEDIA[p.id] || {};
+  if (m.og) return abs(m.og);
+  return /\.(jpe?g|png|webp)$/i.test(p.image) ? abs(p.image) : COVER;
+};
 
 /* ---------- шаблон ---------- */
 const tpl = fs.readFileSync(path.join(ROOT, "article.html"), "utf8");
@@ -86,7 +93,8 @@ function page(p) {
       <div class="a-meta"><span>${esc(p.author || NAME)}</span><time datetime="${iso(p.date)}">${human(p.date)}</time></div>
       <div style="margin-top:30px">
         <p class="a-lead">${esc(p.lead)}</p>${p.figure ? `
-        <figure class="a-figure"><img src="${esc(p.figure)}" alt="${esc(p.title)}"></figure>` : ""}
+        <figure class="a-figure"><img src="${esc(p.figure)}" alt="${esc(p.title)}"></figure>` : ""}${p.credit ? `
+        <p class="a-credit"><a href="${esc(p.credit.url)}" target="_blank" rel="noopener">${esc(p.credit.text)}</a></p>` : ""}
         <div class="a-body">
           ${body}
         </div>
@@ -107,6 +115,15 @@ function page(p) {
 }
 
 /* ---------- запись ---------- */
+(async () => {
+MEDIA = (await require("./media").run(POSTS)) || {};
+for (const p of POSTS) {
+  const m = MEDIA[p.id];
+  if (!m) continue;
+  if (m.image) p.image = m.image;
+  if (m.figure) p.figure = m.figure;
+  if (m.credit) p.credit = m.credit;
+}
 const out = path.join(ROOT, "news");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
@@ -132,3 +149,4 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`Готово: ${seen.size} страниц в news/, sitemap.xml (${urls.length} адресов), robots.txt`);
+})().catch(e => { console.error(e); process.exit(1); });

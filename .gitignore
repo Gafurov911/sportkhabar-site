@@ -1,3 +1,7 @@
 news/
 sitemap.xml
 robots.txt
+images/auto/
+data/media.js
+node_modules/
+package-lock.json
