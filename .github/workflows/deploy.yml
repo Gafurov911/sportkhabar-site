@@ -41,6 +41,14 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: node tools/build.js
 
+      - name: Сохранить картинки для проверки (3 дня)
+        if: env.HAS_FTP == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: images-auto
+          path: images/auto
+          retention-days: 3
+
       - name: Залить на хостинг по FTPS
         if: env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
