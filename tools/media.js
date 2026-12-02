@@ -36,8 +36,15 @@ function luminance(hex) {
   const v = parseInt(hex.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255;
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 }
+/* эмблемы клубов: images/auto/crests/<код>.png, скачиваются из Википедии (crests()) */
+const CRESTS = path.join(OUT, "crests");
+const slug = t => (t.wiki || t.code).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const crestFile = t => t.wiki && path.join(CRESTS, slug(t) + ".png");
+const hasCrest = name => { const f = crestFile(team(name)); return !!f && fs.existsSync(f); };
+
 function badge(name, size) {
   const t = team(name);
+  if (hasCrest(name)) return `<div class="crest" style="--s:${size}px"><img src="file://${crestFile(t)}" alt=""></div>`;
   const ink = luminance(t.c1) > 0.62 ? (luminance(t.c2) < 0.5 ? t.c2 : "#061228") : "#fff";
   return `<div class="badge" style="--s:${size}px;--c1:${t.c1};--c2:${t.c2};color:${ink}"><span>${esc(t.code)}</span></div>`;
 }
@@ -132,6 +139,11 @@ function page(p, s, mode) {
     box-shadow: 0 0 0 calc(var(--s) * .03) rgba(255,255,255,.18), 0 calc(var(--s) * .12) calc(var(--s) * .3) -.1em rgba(0,0,0,.7); }
   .badge span { font-weight: 900; font-style: italic; font-size: calc(var(--s) * .3); letter-spacing: .02em; }
   .badge--fighter { border-width: calc(var(--s) * .04); }
+  .crest { width: var(--s); height: var(--s); flex-shrink: 0; display: grid; place-items: center; position: relative; }
+  .crest::before { content: ""; position: absolute; inset: -12%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.06) 55%, transparent 70%); }
+  .crest img { position: relative; max-width: 92%; max-height: 92%; object-fit: contain;
+    filter: drop-shadow(0 calc(var(--s) * .05) calc(var(--s) * .08) rgba(0,0,0,.55)); }
   .badge--fighter span { font-size: calc(var(--s) * .36); }
 
   .score { display: flex; align-items: center; gap: 46px; }
@@ -170,6 +182,8 @@ function page(p, s, mode) {
   .cv-pairs { display: flex; gap: 34px; }
   .pair { display: flex; }
   .pair .badge + .badge { margin-left: -8px; }
+  .pair { gap: 4px; }
+  .pair .crest + .crest, .pair .badge + .crest, .pair .crest + .badge { margin-left: 0; }
   .cv-logo { height: 120px; }
   /* слайдер: картинка справа, слева место для заголовка */
   .m-slide .cv { left: 690px; right: 0; top: 0; height: 330px; transform: scale(.6); }
@@ -234,6 +248,36 @@ async function commons(query) {
   };
 }
 
+/* ---------- эмблемы из Википедии ---------- */
+const teamsOf = s => s.type === "score" ? [s.home, s.away]
+  : s.type === "fixtures" ? (s.days || []).flatMap(d => (d.matches || []).flatMap(m => [m[0], m[1]])) : [];
+
+async function crests(POSTS) {
+  fs.mkdirSync(CRESTS, { recursive: true });
+  const need = new Map();
+  for (const p of POSTS) if (p && p.poster && isCover(p.image)) for (const n of teamsOf(p.poster)) {
+    const t = team(n); if (t.wiki && !hasCrest(n)) need.set(t.wiki, t);
+  }
+  let got = 0;
+  for (const t of need.values()) {
+    const miss = path.join(CRESTS, slug(t) + ".none");
+    if (fs.existsSync(miss) && Date.now() - fs.statSync(miss).mtimeMs < 3 * 864e5) continue; // не нашли недавно — ждём 3 дня
+    try {
+      const url = "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages" +
+        "&piprop=thumbnail&pithumbsize=360&pilicense=any&titles=" + encodeURIComponent(t.wiki);
+      const r = await fetch(url, { headers: { "User-Agent": UA } }).then(x => x.json());
+      const pg = Object.values((r.query && r.query.pages) || {})[0];
+      const src = pg && pg.thumbnail && pg.thumbnail.source;
+      if (!src) throw new Error("нет картинки в статье");
+      const img = await fetch(src, { headers: { "User-Agent": UA } });
+      if (!img.ok) throw new Error("скачивание " + img.status);
+      fs.writeFileSync(crestFile(t), Buffer.from(await img.arrayBuffer()));
+      got++;
+    } catch (e) { fs.writeFileSync(miss, String(e.message)); console.log(`  ! эмблема ${t.wiki}: ${e.message}`); }
+  }
+  return got;
+}
+
 /* ---------- главное ---------- */
 async function run(POSTS) {
   let puppeteer;
@@ -243,6 +287,7 @@ async function run(POSTS) {
   if (!exe) { console.log("Картинки: Chrome не найден — шаг пропущен"); return null; }
 
   fs.mkdirSync(OUT, { recursive: true });
+  const newCrests = await crests(POSTS).catch(e => (console.log("  ! эмблемы: " + e.message), 0));
   const browser = await puppeteer.launch({ executablePath: exe, args: ["--no-sandbox", "--allow-file-access-from-files"] });
   const tab = await browser.newPage();
   await tab.setViewport({ width: W, height: H });
@@ -250,7 +295,7 @@ async function run(POSTS) {
   const keep = new Set();
   const media = {};
   const shot = async (p, s, mode) => {
-    const name = `${p.id}-${mode}-${hash({ s, c: p.category, t: s.type === "headline" ? p.title : "" })}.jpg`;
+    const name = `${p.id}-${mode}-${hash({ s, c: p.category, t: s.type === "headline" ? p.title : "", e: teamsOf(s).map(hasCrest) })}.jpg`;
     keep.add(name);
     const out = path.join(OUT, name);
     if (!fs.existsSync(out)) {
@@ -306,13 +351,13 @@ async function run(POSTS) {
   await browser.close();
 
   // убираем старые файлы, которые больше не нужны
-  for (const f of fs.readdirSync(OUT)) if (!keep.has(f)) fs.rmSync(path.join(OUT, f));
+  for (const f of fs.readdirSync(OUT)) if (!keep.has(f) && f !== "crests") fs.rmSync(path.join(OUT, f), { force: true });
 
   fs.writeFileSync(path.join(ROOT, "data", "media.js"),
     "/* Создаётся автоматически (tools/media.js) — не править вручную */\nwindow.MEDIA = " + JSON.stringify(media) + ";\n" +
     "(window.POSTS || []).forEach(function (p) { var m = window.MEDIA[p.id]; if (!m) return;\n" +
     "  if (m.image) p.image = m.image; if (m.slide) p.slide = m.slide; if (m.figure) p.figure = m.figure; if (m.credit) p.credit = m.credit; });\n");
-  console.log(`Картинки: новых постеров ${made}, фото с Commons ${photos}, всего постов с картинками ${Object.keys(media).length}`);
+  console.log(`Картинки: новых эмблем ${newCrests}, новых постеров ${made}, фото с Commons ${photos}, всего постов с картинками ${Object.keys(media).length}`);
   return media;
 }
 
