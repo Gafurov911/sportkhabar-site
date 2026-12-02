@@ -44,7 +44,7 @@ const hasCrest = name => { const f = crestFile(team(name)); return !!f && fs.exi
 
 function badge(name, size) {
   const t = team(name);
-  if (hasCrest(name)) return `<div class="crest" style="--s:${size}px"><img src="file://${crestFile(t)}" alt=""></div>`;
+  if (hasCrest(name)) return `<div class="crest${t.disc ? " crest--disc" : ""}" style="--s:${size}px"><img src="file://${crestFile(t)}" alt=""></div>`;
   const ink = luminance(t.c1) > 0.62 ? (luminance(t.c2) < 0.5 ? t.c2 : "#061228") : "#fff";
   return `<div class="badge" style="--s:${size}px;--c1:${t.c1};--c2:${t.c2};color:${ink}"><span>${esc(t.code)}</span></div>`;
 }
@@ -74,17 +74,19 @@ function posterBody(p, s) {
     ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}`;
 
   if (s.type === "fixtures") {
+    const count = (s.days || []).reduce((n, d) => n + (d.day ? 1 : 0) + (d.matches || []).length, 0);
+    const two = count > 12; // много строк — две колонки и короткие названия
+    const nm = x => (two ? team(x).short || x : x);
     const rows = [];
     for (const d of s.days || []) {
       if (d.day) rows.push(`<div class="fx-day">${esc(d.day)}</div>`);
       for (const [h, a, t] of d.matches || []) rows.push(`
         <div class="fx">
-          <span class="fx-t fx-t--h">${esc(h)}</span>${badge(h, 40)}
+          <span class="fx-t fx-t--h">${esc(nm(h))}</span>${badge(h, 40)}
           <span class="fx-time">${esc(t || "—")}</span>
-          ${badge(a, 40)}<span class="fx-t">${esc(a)}</span>
+          ${badge(a, 40)}<span class="fx-t">${esc(nm(a))}</span>
         </div>`);
     }
-    const two = rows.length > 12;
     const n = two ? Math.ceil(rows.length / 2) : rows.length;
     const rh = Math.min(two ? 62 : 56, Math.floor((s.title ? 420 : 480) / n)); // высота строки под количество матчей
     return `${s.title ? `<div class="fx-title">${esc(s.title)}</div>` : ""}
@@ -104,7 +106,8 @@ function coverBody(p, s) {
   if (s.type === "score") return `<div class="cv">${badge(s.home, 200)}<div class="num">${esc(s.score)}</div>${badge(s.away, 200)}</div>`;
   if (s.type === "fight") return `<div class="cv">${corner(s.a, 190, RED)}<div class="num num--vs">VS</div>${corner(s.b, 190, BLUE)}</div>`;
   if (s.type === "fixtures") {
-    const ms = (s.days || []).flatMap(d => d.matches || []).slice(0, 4);
+    // на обложку — главные пары (main), иначе первые четыре матча
+    const ms = (s.main && s.main.length ? s.main : (s.days || []).flatMap(d => d.matches || [])).slice(0, 4);
     return `<div class="cv cv--col"><div class="cv-league">${esc(s.league || CATS[p.category])}</div>
       <div class="cv-pairs">${ms.map(([h, a]) => `<div class="pair">${badge(h, 84)}${badge(a, 84)}</div>`).join("")}</div></div>`;
   }
@@ -142,7 +145,9 @@ function page(p, s, mode) {
   .crest { width: var(--s); height: var(--s); flex-shrink: 0; display: grid; place-items: center; position: relative; }
   .crest::before { content: ""; position: absolute; inset: -12%; border-radius: 50%;
     background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.06) 55%, transparent 70%); }
-  .crest img { position: relative; max-width: 92%; max-height: 92%; object-fit: contain;
+  .crest--disc::before { inset: 2%; background: radial-gradient(circle, #fff 60%, rgba(255,255,255,.85) 70%, transparent 72%); }
+  .crest--disc img { left: 13%; top: 13%; width: 74%; height: 74%; }
+  .crest img { position: absolute; left: 4%; top: 4%; width: 92%; height: 92%; object-fit: contain;
     filter: drop-shadow(0 calc(var(--s) * .05) calc(var(--s) * .08) rgba(0,0,0,.55)); }
   .badge--fighter span { font-size: calc(var(--s) * .36); }
 
@@ -161,14 +166,14 @@ function page(p, s, mode) {
     background: rgba(6,18,40,.62); border: 1px solid rgba(43,185,196,.35); border-radius: 22px; padding: 10px 26px; }
   .fx-list--two { width: 100%; grid-auto-flow: column; grid-template-columns: 1fr 1fr; column-gap: 34px; }
   .fx { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: min(26px, calc(var(--rh) * .48)); min-height: 0; }
-  .fx .badge { --s: min(46px, calc(var(--rh) * .78)) !important; }
+  .fx .badge, .fx .crest { --s: min(46px, calc(var(--rh) * .78)) !important; }
   .fx + .fx { border-top: 1px solid rgba(255,255,255,.08); }
   .fx-t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fx-t--h { text-align: right; }
   .fx-time { font-weight: 900; font-size: 20px; padding: 5px 14px; border-radius: 10px; background: #0F4FB8; min-width: 86px; text-align: center; }
   .fx-day { display: flex; align-items: flex-end; padding-bottom: 6px; font-weight: 900; font-style: italic; font-size: min(22px, calc(var(--rh) * .42)); color: #5ED65C; text-transform: uppercase; letter-spacing: .04em; }
   .fx-list--two .fx { font-size: min(21px, calc(var(--rh) * .42)); gap: 10px; }
-  .fx-list--two .fx .badge { --s: min(40px, calc(var(--rh) * .7)) !important; }
+  .fx-list--two .fx .badge, .fx-list--two .fx .crest { --s: min(40px, calc(var(--rh) * .7)) !important; }
 
   .head { align-self: stretch; }
   .kicker { display: inline-block; font-weight: 800; font-size: 22px; color: #5ED65C; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }

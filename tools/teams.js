@@ -196,6 +196,13 @@ const LIST = [
   T("KGZ", "#E8112D", "#FFEF00", "кыргызстан")
 ];
 
+// короткие названия для плотных таблиц расписания
+const SHORT = { MCI: "Ман Сити", MUN: "МЮ", NFO: "Ноттингем", BHA: "Брайтон", WOL: "Вулвз", WHU: "Вест Хэм",
+  CRY: "Кр. Пэлас", AVL: "Астон Вилла", ATM: "Атлетико", RMA: "Реал", RSO: "Сосьедад", RAY: "Райо", PSG: "ПСЖ", BVB: "Боруссия" };
+// тёмные эмблемы, которым нужна светлая подложка
+const DISC = new Set(["TOT", "JUV", "NEW", "INT"]);
+for (const t of LIST) { if (SHORT[t.code]) t.short = SHORT[t.code]; if (DISC.has(t.code)) t.disc = true; }
+
 const MAP = new Map();
 for (const t of LIST) for (const n of t.names) MAP.set(n, t);
 
