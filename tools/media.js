@@ -13,7 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const { team } = require("./teams");
+const { team, topScore } = require("./teams");
 
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "images", "auto");
@@ -72,6 +72,24 @@ function bout(f, h) {
   </div>`;
 }
 
+/* ---------- матч: две большие эмблемы и VS (или счёт) посередине ---------- */
+const isTime = t => /^\d{1,2}:\d{2}$/.test(String(t || "").trim());
+function duel(h, a, mid, opt = {}) {
+  const size = opt.size || 170;
+  const score = mid && !isTime(mid);
+  return `<div class="duel" style="--c:${size}px">
+    <div class="duel-side">${badge(h, size)}${opt.names ? `<b>${esc(h)}</b>` : ""}</div>
+    <div class="duel-mid">${score ? `<span class="duel-score">${esc(mid)}</span>` : `<span class="duel-vs">VS</span>${mid ? `<span class="duel-time">${esc(mid)}</span>` : ""}`}</div>
+    <div class="duel-side">${badge(a, size)}${opt.names ? `<b>${esc(a)}</b>` : ""}</div>
+  </div>`;
+}
+// главные матчи: заданные в main, иначе с участием топ-клубов
+function topMatches(s) {
+  const all = (s.days || []).flatMap(d => (d.matches || []).map(m => ({ m, day: d.day })));
+  if (s.main && s.main.length) return s.main.map(([h, a]) => all.find(x => x.m[0] === h && x.m[1] === a) || { m: [h, a] });
+  return all.map(x => ({ ...x, t: topScore(x.m[0], x.m[1]) })).filter(x => x.t > 0).sort((x, y) => y.t - x.t);
+}
+
 /* ---------- постеры: полная версия (в статью и для соцсетей) ---------- */
 function posterBody(p, s) {
   if (s.type === "score") return `
@@ -88,7 +106,17 @@ function posterBody(p, s) {
     return `<div class="bouts">${list.map(f => bout(f, h)).join("")}</div>`;
   }
 
+  if (s.type === "match") return `
+    ${s.note ? `<div class="m-pill">${esc(s.note)}</div>` : ""}
+    ${duel(s.home, s.away, s.time || s.score, { size: 200, names: true })}`;
+
   if (s.type === "fixtures") {
+    const flat = (s.days || []).flatMap(d => (d.matches || []).map(m => ({ m, day: d.day })));
+    if (flat.length <= 3) { // мало матчей — каждый крупно
+      const size = flat.length === 1 ? 190 : flat.length === 2 ? 140 : 100;
+      return `${s.title ? `<div class="fx-title">${esc(s.title)}</div>` : ""}
+        <div class="duels">${flat.map(({ m, day }) => `<div class="duel-wrap">${day ? `<div class="duel-day">${esc(day)}</div>` : ""}${duel(m[0], m[1], m[2], { size, names: true })}</div>`).join("")}</div>`;
+    }
     const count = (s.days || []).reduce((n, d) => n + (d.day ? 1 : 0) + (d.matches || []).length, 0);
     const two = count > 12; // много строк — две колонки и короткие названия
     const nm = x => (two ? team(x).short || x : x);
@@ -96,9 +124,9 @@ function posterBody(p, s) {
     for (const d of s.days || []) {
       if (d.day) rows.push(`<div class="fx-day">${esc(d.day)}</div>`);
       for (const [h, a, t] of d.matches || []) rows.push(`
-        <div class="fx">
+        <div class="fx${topScore(h, a) ? " fx--top" : ""}">
           <span class="fx-t fx-t--h">${esc(nm(h))}</span>${badge(h, 40)}
-          <span class="fx-time">${esc(t || "—")}</span>
+          <span class="fx-time${t && !isTime(t) ? " fx-time--score" : ""}">${esc(t || "—")}</span>
           ${badge(a, 40)}<span class="fx-t">${esc(nm(a))}</span>
         </div>`);
     }
@@ -120,8 +148,11 @@ function posterBody(p, s) {
 function coverBody(p, s) {
   if (s.type === "score") return `<div class="cv">${badge(s.home, 200)}<div class="num">${esc(s.score)}</div>${badge(s.away, 200)}</div>`;
   if (s.type === "fight") return `<div class="cv cv--fight">${bout({ a: s.a, b: s.b, note: s.note, main: true }, 210)}</div>`;
+  if (s.type === "match") return `<div class="cv cv--duel">${duel(s.home, s.away, s.time || s.score, { size: 190 })}</div>`;
   if (s.type === "fixtures") {
-    // на обложку — главные пары (main), иначе первые четыре матча
+    const top = topMatches(s);
+    if (top.length) return `<div class="cv cv--duel">${duel(top[0].m[0], top[0].m[1], top[0].m[2], { size: 190 })}</div>`;
+    // топ-матчей нет — эмблемы первых четырёх пар
     const ms = (s.main && s.main.length ? s.main : (s.days || []).flatMap(d => d.matches || [])).slice(0, 4);
     return `<div class="cv cv--col"><div class="cv-league">${esc(s.league || CATS[p.category])}</div>
       <div class="cv-pairs">${ms.map(([h, a]) => `<div class="pair">${badge(h, 84)}${badge(a, 84)}</div>`).join("")}</div></div>`;
@@ -165,6 +196,25 @@ function page(p, s, mode) {
   .crest img { position: absolute; left: 4%; top: 4%; width: 92%; height: 92%; object-fit: contain;
     filter: drop-shadow(0 calc(var(--s) * .05) calc(var(--s) * .08) rgba(0,0,0,.55)); }
   .badge--fighter span { font-size: calc(var(--s) * .36); }
+
+  /* матч: эмблемы + VS */
+  .duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: calc(var(--c) * .22); width: 100%; }
+  .duel-side { display: flex; flex-direction: column; align-items: center; gap: calc(var(--c) * .1); min-width: 0; }
+  .duel-side b { font-weight: 800; font-size: calc(var(--c) * .15 + 10px); text-align: center; line-height: 1.15; }
+  .duel-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .duel-vs { font-weight: 900; font-style: italic; font-size: calc(var(--c) * .55); line-height: 1; padding: 0 .08em;
+    background: linear-gradient(180deg, #9ff59c, #5ED65C 45%, #2BB9C4); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 16px rgba(94,214,92,.7)); }
+  .duel-time { font-weight: 800; font-size: calc(var(--c) * .14 + 10px); padding: .2em .8em; border-radius: 10px; background: rgba(6,18,40,.7); border: 1px solid rgba(43,185,196,.5); }
+  .duel-score { font-weight: 900; font-style: italic; font-size: calc(var(--c) * .6); line-height: 1; text-shadow: 0 6px 40px rgba(30,136,255,.6); white-space: nowrap; }
+  .duels { width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin-top: -10px; }
+  .duel-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .duel-day { font-weight: 700; font-size: 20px; color: rgba(255,255,255,.6); }
+  .m-pill { font-weight: 800; font-size: 22px; letter-spacing: .05em; text-transform: uppercase; color: #061228; margin-bottom: 26px;
+    padding: .3em 1.1em; border-radius: 999px; background: linear-gradient(90deg, #5ED65C, #2BB9C4); box-shadow: 0 8px 22px -6px rgba(94,214,92,.8); }
+  .cv--duel { left: 0; right: 0; padding: 0 215px; }
+  .m-slide .cv.cv--duel { left: 600px; right: 0; top: 30px; transform: none; padding: 0 20px; }
+  .m-slide .cv.cv--duel .duel { --c: 150px !important; }
 
   /* бои */
   .bouts { width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
@@ -214,8 +264,10 @@ function page(p, s, mode) {
   .fx + .fx { border-top: 1px solid rgba(255,255,255,.08); }
   .fx-t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fx-t--h { text-align: right; }
-  .fx-time { font-weight: 900; font-size: 20px; padding: 5px 14px; border-radius: 10px; background: #0F4FB8; min-width: 86px; text-align: center; }
-  .fx-day { display: flex; align-items: flex-end; padding-bottom: 6px; font-weight: 900; font-style: italic; font-size: min(22px, calc(var(--rh) * .42)); color: #5ED65C; text-transform: uppercase; letter-spacing: .04em; }
+  .fx-time { font-weight: 800; font-size: 1.05em; min-width: 88px; text-align: center; font-variant-numeric: tabular-nums; }
+  .fx-time--score { font-weight: 900; padding: .15em .5em; border-radius: 10px; background: rgba(255,255,255,.1); }
+  .fx--top { background: linear-gradient(90deg, transparent, rgba(30,136,255,.22), transparent); }
+  .fx-day { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-weight: 600; font-size: min(22px, calc(var(--rh) * .42)); color: rgba(255,255,255,.6); }
   .fx-list--two .fx { font-size: min(21px, calc(var(--rh) * .42)); gap: 10px; }
   .fx-list--two .fx .badge, .fx-list--two .fx .crest { --s: min(40px, calc(var(--rh) * .7)) !important; }
 

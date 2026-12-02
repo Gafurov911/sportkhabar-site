@@ -223,4 +223,8 @@ function team(name) {
   return { name, code, c1, c2 };
 }
 
-module.exports = { team };
+// топ-клубы: их матчи на постерах крупно, с VS посередине
+const TOP = new Set(["RMA", "BAR", "ATM", "PSG", "ARS", "MUN", "MCI", "LIV", "CHE", "TOT", "NEW", "BAY", "BVB", "INT", "MIL", "JUV", "NAP"]);
+const topScore = (h, a) => (TOP.has(team(h).code) ? 1 : 0) + (TOP.has(team(a).code) ? 1 : 0);
+
+module.exports = { team, topScore };
