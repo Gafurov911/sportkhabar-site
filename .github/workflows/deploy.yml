@@ -13,6 +13,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
     steps:
@@ -41,13 +43,15 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: node tools/build.js
 
-      - name: Сохранить картинки для проверки (3 дня)
+      - name: Копия картинок в ветку previews (для проверки)
         if: env.HAS_FTP == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: images-auto
-          path: images/auto
-          retention-days: 3
+        continue-on-error: true
+        run: |
+          cd images/auto
+          git init -q && git checkout -q -b previews && git add -A
+          git -c user.name="sportkhabar-bot" -c user.email="info@sportkhabar.com" commit -qm "Картинки ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews
+          rm -rf .git
 
       - name: Залить на хостинг по FTPS
         if: env.HAS_FTP == 'true'
