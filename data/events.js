@@ -8,22 +8,20 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // АПЛ, 15-й тур (середина недели)
-  { league: "АПЛ", title: "Ливерпуль — Сандерленд", at: "2026-12-03T00:30", category: "football" },
-  { league: "АПЛ", title: "Ман Сити — Лидс", at: "2026-12-03T00:30", category: "football" },
-  { league: "АПЛ", title: "Челси — Кристал Пэлас", at: "2026-12-03T00:30", category: "football" },
-  { league: "АПЛ", title: "Брентфорд — Арсенал", at: "2026-12-03T01:15", category: "football" },
-  { league: "АПЛ", title: "Ньюкасл — Ман Юнайтед", at: "2026-12-03T01:15", category: "football" },
+  // АПЛ, 13-й тур (завершение)
   { league: "АПЛ", title: "Тоттенхэм — Фулхэм", at: "2026-12-04T01:00", category: "football" },
-  // ACA
-  { league: "ACA 210", title: "Мырзабеков — Туменов, Бишкек", at: "2026-12-04", category: "mma" },
+  // ACA и бокс в Эр-Рияде
+  { league: "ACA 210", title: "Абдыкааров — Каргинов, Бишкек", at: "2026-12-04", category: "mma" },
+  { league: "Бокс", title: "Маккенна — Алексеевс, Эр-Рияд", at: "2026-12-04", category: "boxing" },
   // Выходные
   { league: "АПЛ", title: "Челси — Ливерпуль", at: "2026-12-05T17:30", category: "football" },
+  { league: "АПЛ", title: "Ман Юнайтед — Ковентри", at: "2026-12-05T20:00", category: "football" },
   { league: "UFC", title: "Адесанья — Магомедов, Эр-Рияд", at: "2026-12-05T23:00", category: "mma" },
   { league: "RCC Intro 41", title: "Назруллоев — Дос Рейс, Екатеринбург", at: "2026-12-05", category: "mma" },
-  { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-05", category: "boxing" },
   { league: "Ла Лига", title: "Барселона — Сельта", at: "2026-12-06T01:00", category: "football" },
   { league: "АПЛ", title: "Брентфорд — Ман Сити", at: "2026-12-06T01:00", category: "football" },
+  { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-06", category: "boxing" },
+  { league: "АПЛ", title: "Ньюкасл — Сандерленд", at: "2026-12-06T19:00", category: "football" },
   { league: "Ла Лига", title: "Атлетик — Реал Мадрид", at: "2026-12-06T20:15", category: "football" },
   { league: "АПЛ", title: "Тоттенхэм — Арсенал", at: "2026-12-06T21:30", category: "football" },
   { league: "Ла Лига", title: "Атлетико — Бетис", at: "2026-12-07T01:00", category: "football" },
@@ -39,7 +37,7 @@ window.EVENTS = [
   // Бокс
   { league: "Бокс", title: "Фьюри — Джошуа, Кардифф", at: "2026-12-11", category: "boxing" },
   { league: "Бокс", title: "Бивол — Смит, Екатеринбург", at: "2026-12-12", category: "boxing" },
-  // АПЛ и Ла Лига, 16-й тур
+  // АПЛ, 15-й тур, и Ла Лига, 16-й тур
   { league: "АПЛ", title: "Ман Сити — Челси", at: "2026-12-12T22:30", category: "football" },
   { league: "Ла Лига", title: "Малага — Барселона", at: "2026-12-12T22:30", category: "football" },
   // UFC 335
