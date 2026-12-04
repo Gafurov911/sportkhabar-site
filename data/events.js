@@ -8,20 +8,21 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // АПЛ, 13-й тур (завершение)
-  { league: "АПЛ", title: "Тоттенхэм — Фулхэм", at: "2026-12-04T01:00", category: "football" },
   // ACA и бокс в Эр-Рияде
   { league: "ACA 210", title: "Абдыкааров — Каргинов, Бишкек", at: "2026-12-04", category: "mma" },
   { league: "Бокс", title: "Маккенна — Алексеевс, Эр-Рияд", at: "2026-12-04", category: "boxing" },
   // Выходные
   { league: "АПЛ", title: "Челси — Ливерпуль", at: "2026-12-05T17:30", category: "football" },
   { league: "АПЛ", title: "Ман Юнайтед — Ковентри", at: "2026-12-05T20:00", category: "football" },
-  { league: "UFC", title: "Адесанья — Магомедов, Эр-Рияд", at: "2026-12-05T23:00", category: "mma" },
+  { league: "АПЛ", title: "Астон Вилла — Кристал Пэлас", at: "2026-12-05T20:00", category: "football" },
+  { league: "АПЛ", title: "Ноттингем Форест — Брайтон", at: "2026-12-05T22:30", category: "football" },
+  { league: "UFC", title: "Адесанья — Копылов, Эр-Рияд", at: "2026-12-05T23:00", category: "mma" },
   { league: "RCC Intro 41", title: "Назруллоев — Дос Рейс, Екатеринбург", at: "2026-12-05", category: "mma" },
   { league: "Ла Лига", title: "Барселона — Сельта", at: "2026-12-06T01:00", category: "football" },
   { league: "АПЛ", title: "Брентфорд — Ман Сити", at: "2026-12-06T01:00", category: "football" },
   { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-06", category: "boxing" },
   { league: "АПЛ", title: "Ньюкасл — Сандерленд", at: "2026-12-06T19:00", category: "football" },
+  { league: "АПЛ", title: "Эвертон — Фулхэм", at: "2026-12-06T19:00", category: "football" },
   { league: "Ла Лига", title: "Атлетик — Реал Мадрид", at: "2026-12-06T20:15", category: "football" },
   { league: "АПЛ", title: "Тоттенхэм — Арсенал", at: "2026-12-06T21:30", category: "football" },
   { league: "Ла Лига", title: "Атлетико — Бетис", at: "2026-12-07T01:00", category: "football" },
