@@ -8,9 +8,6 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // ACA и бокс в Эр-Рияде
-  { league: "ACA 210", title: "Абдыкааров — Каргинов, Бишкек", at: "2026-12-04", category: "mma" },
-  { league: "Бокс", title: "Маккенна — Алексеевс, Эр-Рияд", at: "2026-12-04", category: "boxing" },
   // Выходные
   { league: "АПЛ", title: "Челси — Ливерпуль", at: "2026-12-05T17:30", category: "football" },
   { league: "АПЛ", title: "Ман Юнайтед — Ковентри", at: "2026-12-05T20:00", category: "football" },
@@ -20,7 +17,7 @@ window.EVENTS = [
   { league: "RCC Intro 41", title: "Назруллоев — Дос Рейс, Екатеринбург", at: "2026-12-05", category: "mma" },
   { league: "Ла Лига", title: "Барселона — Сельта", at: "2026-12-06T01:00", category: "football" },
   { league: "АПЛ", title: "Брентфорд — Ман Сити", at: "2026-12-06T01:00", category: "football" },
-  { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-06", category: "boxing" },
+  { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-06T06:00", category: "boxing" },
   { league: "АПЛ", title: "Ньюкасл — Сандерленд", at: "2026-12-06T19:00", category: "football" },
   { league: "АПЛ", title: "Эвертон — Фулхэм", at: "2026-12-06T19:00", category: "football" },
   { league: "Ла Лига", title: "Атлетик — Реал Мадрид", at: "2026-12-06T20:15", category: "football" },
@@ -49,5 +46,6 @@ window.EVENTS = [
   { league: "АПЛ", title: "Арсенал — Борнмут", at: "2026-12-13T19:00", category: "football" },
   { league: "АПЛ", title: "Кристал Пэлас — Ман Юнайтед", at: "2026-12-14T00:00", category: "football" },
   // ACA 211
-  { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" }
+  { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" },
+  { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25", category: "mma" }
 ];
