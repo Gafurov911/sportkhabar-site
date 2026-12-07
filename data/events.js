@@ -8,20 +8,18 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Сегодня
-  { league: "Бокс", title: "Бенавидес — Цеслак, Глендейл", at: "2026-12-06T06:00", category: "boxing" },
-  { league: "АПЛ", title: "Ньюкасл — Сандерленд", at: "2026-12-06T19:00", category: "football" },
-  { league: "АПЛ", title: "Эвертон — Фулхэм", at: "2026-12-06T19:00", category: "football" },
-  { league: "Ла Лига", title: "Атлетик — Реал Мадрид", at: "2026-12-06T20:15", category: "football" },
-  { league: "АПЛ", title: "Тоттенхэм — Арсенал", at: "2026-12-06T21:30", category: "football" },
-  { league: "Ла Лига", title: "Атлетико — Бетис", at: "2026-12-07T01:00", category: "football" },
+  // Ла Лига, 15-й тур (завершение)
+  { league: "Ла Лига", title: "Севилья — Малага", at: "2026-12-08T01:00", category: "football" },
   // Лига чемпионов, 6-й тур
   { league: "Лига чемпионов", title: "Барселона — Ман Сити", at: "2026-12-09T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Астон Вилла — ПСЖ", at: "2026-12-09T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Ман Юнайтед — Лейпциг", at: "2026-12-09T01:00", category: "football" },
+  { league: "Лига чемпионов", title: "Бавария — Славия", at: "2026-12-09T01:00", category: "football" },
+  { league: "Лига чемпионов", title: "Бетис — Комо", at: "2026-12-09T22:45", category: "football" },
   { league: "Лига чемпионов", title: "Арсенал — Реал Мадрид", at: "2026-12-10T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Боруссия Д — Интер", at: "2026-12-10T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Ливерпуль — Порту", at: "2026-12-10T01:00", category: "football" },
+  { league: "Лига чемпионов", title: "ПСВ — Атлетико", at: "2026-12-10T01:00", category: "football" },
   // PFL
   { league: "PFL MENA 12", title: "Фахми — Джирун, Эль-Хобар", at: "2026-12-11", category: "mma" },
   // Бокс
