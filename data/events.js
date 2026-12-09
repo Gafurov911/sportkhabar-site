@@ -8,11 +8,7 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Лига чемпионов, 6-й тур
-  { league: "Лига чемпионов", title: "Барселона — Ман Сити", at: "2026-12-09T01:00", category: "football" },
-  { league: "Лига чемпионов", title: "Астон Вилла — ПСЖ", at: "2026-12-09T01:00", category: "football" },
-  { league: "Лига чемпионов", title: "Ман Юнайтед — Лейпциг", at: "2026-12-09T01:00", category: "football" },
-  { league: "Лига чемпионов", title: "Бавария — Славия", at: "2026-12-09T01:00", category: "football" },
+  // Лига чемпионов, 6-й тур, среда
   { league: "Лига чемпионов", title: "Бетис — Комо", at: "2026-12-09T22:45", category: "football" },
   { league: "Лига чемпионов", title: "Арсенал — Реал Мадрид", at: "2026-12-10T01:00", category: "football" },
   { league: "Лига чемпионов", title: "Боруссия Д — Интер", at: "2026-12-10T01:00", category: "football" },
@@ -21,13 +17,15 @@ window.EVENTS = [
   // Лига Европы, 6-й тур
   { league: "Лига Европы", title: "Ягеллония — Кристал Пэлас", at: "2026-12-10T22:45", category: "football" },
   { league: "Лига Европы", title: "Хапоэль Беэр-Шева — Ювентус", at: "2026-12-10T22:45", category: "football" },
+  { league: "Лига Европы", title: "Марсель — Сельта", at: "2026-12-10T22:45", category: "football" },
   { league: "Лига Европы", title: "Милан — Сандерленд", at: "2026-12-11T01:00", category: "football" },
   { league: "Лига Европы", title: "Борнмут — Виктория", at: "2026-12-11T01:00", category: "football" },
   // PFL
   { league: "PFL MENA 12", title: "Фахми — Джирун, Эль-Хобар", at: "2026-12-11", category: "mma" },
+  // Ла Лига, 16-й тур, и АПЛ, 15-й тур
+  { league: "Ла Лига", title: "Эльче — Севилья", at: "2026-12-12T01:00", category: "football" },
   // Бокс
   { league: "Бокс", title: "Фьюри — Джошуа, Кардифф (выход на ринг)", at: "2026-12-12T06:00", category: "boxing" },
-  // АПЛ, 15-й тур, и Ла Лига, 16-й тур
   { league: "АПЛ", title: "Ливерпуль — Лидс", at: "2026-12-12T20:00", category: "football" },
   { league: "Бокс", title: "Бивол — Смит, Екатеринбург", at: "2026-12-12T22:00", category: "boxing" },
   { league: "АПЛ", title: "Ман Сити — Челси", at: "2026-12-12T22:30", category: "football" },
@@ -35,10 +33,12 @@ window.EVENTS = [
   // UFC 335
   { league: "UFC 335", title: "Оливейра — Лопес, Лас-Вегас", at: "2026-12-13", category: "mma" },
   { league: "Бокс", title: "Цзю — Лара, Голд-Кост", at: "2026-12-13", category: "boxing" },
-  { league: "Ла Лига", title: "Реал Мадрид — Осасуна", at: "2026-12-13", category: "football" },
   { league: "Ла Лига", title: "Атлетико — Валенсия", at: "2026-12-13T18:00", category: "football" },
   { league: "АПЛ", title: "Арсенал — Борнмут", at: "2026-12-13T19:00", category: "football" },
+  { league: "АПЛ", title: "Ковентри — Астон Вилла", at: "2026-12-13T21:30", category: "football" },
   { league: "АПЛ", title: "Кристал Пэлас — Ман Юнайтед", at: "2026-12-14T00:00", category: "football" },
+  { league: "Ла Лига", title: "Реал Мадрид — Осасуна", at: "2026-12-14T01:00", category: "football" },
+  { league: "АПЛ", title: "Халл Сити — Тоттенхэм", at: "2026-12-15T01:00", category: "football" },
   // ACA 211
   { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" },
   { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25", category: "mma" }
