@@ -8,12 +8,6 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Лига Европы, 6-й тур
-  { league: "Лига Европы", title: "Ягеллония — Кристал Пэлас", at: "2026-12-10T22:45", category: "football" },
-  { league: "Лига Европы", title: "Хапоэль Беэр-Шева — Ювентус", at: "2026-12-10T22:45", category: "football" },
-  { league: "Лига Европы", title: "Марсель — Сельта", at: "2026-12-10T22:45", category: "football" },
-  { league: "Лига Европы", title: "Милан — Сандерленд", at: "2026-12-11T01:00", category: "football" },
-  { league: "Лига Европы", title: "Борнмут — Виктория", at: "2026-12-11T01:00", category: "football" },
   // PFL
   { league: "PFL MENA 12", title: "Фахми — Джирун, Эль-Хобар", at: "2026-12-11", category: "mma" },
   // Ла Лига, 16-й тур, и АПЛ, 15-й тур
@@ -33,6 +27,10 @@ window.EVENTS = [
   { league: "АПЛ", title: "Кристал Пэлас — Ман Юнайтед", at: "2026-12-14T00:00", category: "football" },
   { league: "Ла Лига", title: "Реал Мадрид — Осасуна", at: "2026-12-14T01:00", category: "football" },
   { league: "АПЛ", title: "Халл Сити — Тоттенхэм", at: "2026-12-15T01:00", category: "football" },
+  // Лига конференций, 6-й тур
+  { league: "Лига конференций", title: "Панатинаикос — Брайтон", at: "2026-12-18T01:00", category: "football" },
+  // FNC 36
+  { league: "FNC 36", title: "Наботов — Варданян, Риека", at: "2026-12-19", category: "mma" },
   // АПЛ, 16-й тур
   { league: "АПЛ", title: "Ливерпуль — Тоттенхэм", at: "2026-12-19T22:30", category: "football" },
   { league: "АПЛ", title: "Арсенал — Ман Юнайтед", at: "2026-12-20T21:30", category: "football" },
