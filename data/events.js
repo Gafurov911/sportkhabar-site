@@ -8,16 +8,12 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // PFL
-  { league: "PFL MENA 12", title: "Фахми — Джирун, Эль-Хобар", at: "2026-12-11", category: "mma" },
-  // Ла Лига, 16-й тур, и АПЛ, 15-й тур
-  { league: "Ла Лига", title: "Эльче — Севилья", at: "2026-12-12T01:00", category: "football" },
-  // Бокс
-  { league: "Бокс", title: "Фьюри — Джошуа, Кардифф (выход на ринг)", at: "2026-12-12T06:00", category: "boxing" },
+  // Ла Лига, 16-й тур, и АПЛ, 15-й тур; бокс
   { league: "АПЛ", title: "Ливерпуль — Лидс", at: "2026-12-12T20:00", category: "football" },
-  { league: "Бокс", title: "Бивол — Смит, Екатеринбург", at: "2026-12-12T22:00", category: "boxing" },
+  { league: "Бокс", title: "Бивол — Смит, Екатеринбург (ориентировочно)", at: "2026-12-12T22:00", category: "boxing" },
   { league: "АПЛ", title: "Ман Сити — Челси", at: "2026-12-12T22:30", category: "football" },
   { league: "Ла Лига", title: "Малага — Барселона", at: "2026-12-12T22:30", category: "football" },
+  { league: "Ла Лига", title: "Бетис — Расинг", at: "2026-12-13T01:00", category: "football" },
   // UFC 335
   { league: "UFC 335", title: "Оливейра — Лопес, Лас-Вегас (основной кард)", at: "2026-12-13T07:00", category: "mma" },
   { league: "Бокс", title: "Цзю — Лара, Голд-Кост", at: "2026-12-13", category: "boxing" },
@@ -34,6 +30,7 @@ window.EVENTS = [
   // АПЛ, 16-й тур
   { league: "АПЛ", title: "Ливерпуль — Тоттенхэм", at: "2026-12-19T22:30", category: "football" },
   { league: "АПЛ", title: "Арсенал — Ман Юнайтед", at: "2026-12-20T21:30", category: "football" },
+  { league: "Ла Лига", title: "Депортиво — Реал Мадрид", at: "2026-12-20", category: "football" },
   // ACA 211
   { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" },
   { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25", category: "mma" }
