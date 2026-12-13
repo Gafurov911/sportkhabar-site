@@ -8,21 +8,15 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Ла Лига, 16-й тур, и АПЛ, 15-й тур; бокс
-  { league: "АПЛ", title: "Ливерпуль — Лидс", at: "2026-12-12T20:00", category: "football" },
-  { league: "Бокс", title: "Бивол — Смит, Екатеринбург (ориентировочно)", at: "2026-12-12T22:00", category: "boxing" },
-  { league: "АПЛ", title: "Ман Сити — Челси", at: "2026-12-12T22:30", category: "football" },
-  { league: "Ла Лига", title: "Малага — Барселона", at: "2026-12-12T22:30", category: "football" },
-  { league: "Ла Лига", title: "Бетис — Расинг", at: "2026-12-13T01:00", category: "football" },
-  // UFC 335
-  { league: "UFC 335", title: "Оливейра — Лопес, Лас-Вегас (основной кард)", at: "2026-12-13T07:00", category: "mma" },
-  { league: "Бокс", title: "Цзю — Лара, Голд-Кост", at: "2026-12-13", category: "boxing" },
+  // Ла Лига, 16-й тур, и АПЛ, 15-й тур
   { league: "Ла Лига", title: "Атлетико — Валенсия", at: "2026-12-13T18:00", category: "football" },
   { league: "АПЛ", title: "Арсенал — Борнмут", at: "2026-12-13T19:00", category: "football" },
   { league: "АПЛ", title: "Ковентри — Астон Вилла", at: "2026-12-13T21:30", category: "football" },
+  { league: "Ла Лига", title: "Реал Сосьедад — Хетафе", at: "2026-12-13T22:30", category: "football" },
   { league: "АПЛ", title: "Кристал Пэлас — Ман Юнайтед", at: "2026-12-14T00:00", category: "football" },
   { league: "Ла Лига", title: "Реал Мадрид — Осасуна", at: "2026-12-14T01:00", category: "football" },
   { league: "АПЛ", title: "Халл Сити — Тоттенхэм", at: "2026-12-15T01:00", category: "football" },
+  { league: "Ла Лига", title: "Эспаньол — Сельта", at: "2026-12-15T01:00", category: "football" },
   // Лига конференций, 6-й тур
   { league: "Лига конференций", title: "Панатинаикос — Брайтон", at: "2026-12-18T01:00", category: "football" },
   // FNC 36
