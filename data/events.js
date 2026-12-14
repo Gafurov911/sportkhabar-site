@@ -8,23 +8,25 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Ла Лига, 16-й тур, и АПЛ, 15-й тур (обновлено 13 декабря)
-  { league: "Ла Лига", title: "Атлетико — Валенсия", at: "2026-12-13T18:00", category: "football" },
-  { league: "АПЛ", title: "Арсенал — Борнмут", at: "2026-12-13T19:00", category: "football" },
-  { league: "АПЛ", title: "Ковентри — Астон Вилла", at: "2026-12-13T21:30", category: "football" },
-  { league: "Ла Лига", title: "Реал Сосьедад — Хетафе", at: "2026-12-13T22:30", category: "football" },
-  { league: "АПЛ", title: "Кристал Пэлас — Ман Юнайтед", at: "2026-12-14T00:00", category: "football" },
-  { league: "Ла Лига", title: "Реал Мадрид — Осасуна", at: "2026-12-14T01:00", category: "football" },
+  // Доигровка 15-го тура АПЛ и 16-го тура Ла Лиги (обновлено 14 декабря)
   { league: "АПЛ", title: "Халл Сити — Тоттенхэм", at: "2026-12-15T01:00", category: "football" },
   { league: "Ла Лига", title: "Эспаньол — Сельта", at: "2026-12-15T01:00", category: "football" },
   // Лига конференций, 6-й тур
   { league: "Лига конференций", title: "Панатинаикос — Брайтон", at: "2026-12-18T01:00", category: "football" },
-  // FNC 36
+  // Ла Лига, 17-й тур, и АПЛ, 16-й тур
+  { league: "Ла Лига", title: "Севилья — Расинг", at: "2026-12-19T18:00", category: "football" },
   { league: "FNC 36", title: "Наботов — Варданян, Риека", at: "2026-12-19", category: "mma" },
-  // АПЛ, 16-й тур
+  { league: "АПЛ", title: "Ман Сити — Халл Сити", at: "2026-12-19T20:00", category: "football" },
   { league: "АПЛ", title: "Ливерпуль — Тоттенхэм", at: "2026-12-19T22:30", category: "football" },
+  { league: "Ла Лига", title: "Барселона — Реал Сосьедад", at: "2026-12-20T01:00", category: "football" },
+  { league: "Бокс", title: "Какаче — Болл, титул WBA, Белфаст", at: "2026-12-20", category: "boxing" },
+  { league: "Бокс", title: "Хейни — Паро, титулы WBO и IBF, Сан-Франциско", at: "2026-12-20", category: "boxing" },
+  { league: "Ла Лига", title: "Сельта — Атлетико", at: "2026-12-20T20:15", category: "football" },
   { league: "АПЛ", title: "Арсенал — Ман Юнайтед", at: "2026-12-20T21:30", category: "football" },
-  { league: "Ла Лига", title: "Депортиво — Реал Мадрид", at: "2026-12-20", category: "football" },
+  { league: "Ла Лига", title: "Депортиво — Реал Мадрид", at: "2026-12-21T01:00", category: "football" },
+  { league: "АПЛ", title: "Челси — Астон Вилла", at: "2026-12-22T01:00", category: "football" },
+  // Бокс в Дубае
+  { league: "Бокс", title: "Джейк Пол — Думбе, Дубай", at: "2026-12-24", category: "boxing" },
   // ACA 211
   { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" },
   { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25", category: "mma" }
