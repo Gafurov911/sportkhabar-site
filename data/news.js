@@ -110,7 +110,6 @@ window.NEWS = [
         "Морено — Джонсон: решение судей"
       ]
     },
-    "photo": "Diego Lopes",
     "author": "Редакция 365 Sport Khabar",
     "date": "2026-12-14T13:40",
     "tags": [
