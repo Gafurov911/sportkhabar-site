@@ -8,8 +8,7 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 18 декабря
-  { league: "Кубок Испании", title: "Жеребьёвка 1/8 финала", at: "2026-12-18T17:00", category: "football" },
+  // Обновлено 19 декабря
   { league: "АПЛ", title: "Брентфорд — Ньюкасл", at: "2026-12-19T17:30", category: "football" },
   { league: "Ла Лига", title: "Севилья — Расинг", at: "2026-12-19T18:00", category: "football" },
   { league: "АПЛ", title: "Ман Сити — Халл Сити", at: "2026-12-19T20:00", category: "football" },
@@ -22,9 +21,15 @@ window.EVENTS = [
   { league: "АПЛ", title: "Арсенал — Ман Юнайтед", at: "2026-12-20T21:30", category: "football" },
   { league: "Ла Лига", title: "Депортиво — Реал Мадрид", at: "2026-12-21T01:00", category: "football" },
   { league: "АПЛ", title: "Челси — Астон Вилла", at: "2026-12-22T01:00", category: "football" },
-  // Бокс в Дубае
   { league: "Бокс", title: "Джейк Пол — Думбе, Дубай", at: "2026-12-24", category: "boxing" },
-  // ACA 211
   { league: "ACA 211", title: "Шлеменко — Емеев, Санкт-Петербург", at: "2026-12-25", category: "mma" },
-  { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25", category: "mma" }
+  { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25", category: "mma" },
+  { league: "ACA 211", title: "Мамадшоев — Барзола, Санкт-Петербург", at: "2026-12-25T16:30", category: "mma" },
+  { league: "АПЛ", title: "Астон Вилла — Лидс", at: "2026-12-26T17:30", category: "football" },
+  { league: "АПЛ", title: "Тоттенхэм — Борнмут", at: "2026-12-26T20:00", category: "football" },
+  { league: "АПЛ", title: "Халл Сити — Ливерпуль", at: "2026-12-26T22:30", category: "football" },
+  { league: "АПЛ", title: "Ньюкасл — Ман Сити", at: "2026-12-27T01:00", category: "football" },
+  { league: "АПЛ", title: "Ковентри — Челси", at: "2026-12-27T19:00", category: "football" },
+  { league: "АПЛ", title: "Ман Юнайтед — Ноттингем Форест", at: "2026-12-27T21:30", category: "football" },
+  { league: "АПЛ", title: "Кристал Пэлас — Арсенал", at: "2026-12-28T00:00", category: "football" }
 ];
