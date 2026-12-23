@@ -33,7 +33,9 @@
 
   root.innerHTML = `
     <section class="a-hero">
-      <div class="a-hero__img" id="heroImg"><picture>${p.slide ? `<source media="(min-width: 761px)" srcset="${esc(p.slide)}">` : ""}<img src="${p.image}" alt=""></picture></div>
+      ${ST.isPhoto(p)
+        ? `<div class="a-hero__img a-hero__img--photo" id="heroImg"><img class="ph-bg" src="${esc(p.image)}" alt="" aria-hidden="true"><img class="ph-fg" src="${esc(p.image)}" alt="${esc(p.title)}"></div>`
+        : `<div class="a-hero__img" id="heroImg"><picture>${p.slide ? `<source media="(min-width: 761px)" srcset="${esc(p.slide)}">` : ""}<img src="${p.image}" alt=""></picture></div>`}
       <div class="container a-hero__in">
         <div class="crumbs"><a href="index.html">Главная</a>›<a href="index.html#${p.category}">${CATS[p.category].label}</a>›<span>${p.type === "article" ? "Статья" : "Новость"}</span></div>
         <div style="display:flex;gap:8px;margin-bottom:16px">${ST.tagHtml(p.category)}${p.video ? `<span class="tag tag--ghost">${I.playSolid} Видео</span>` : ""}</div>

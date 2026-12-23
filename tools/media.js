@@ -350,11 +350,15 @@ async function commons(query) {
     const words = String(query).toLowerCase().split(/\s+/).filter(w => w.length > 1);
     const r = await api(INFO + "&action=query&generator=search&gsrnamespace=6&gsrlimit=25&gsrsearch=" + encodeURIComponent(query));
     const pages = Object.values((r.query && r.query.pages) || {}).sort((a, b) => a.index - b.index);
+    // подходящие файлы; горизонтальные (для широкой шапки) — в приоритете
+    const ok = [];
     for (const pg of pages) {
       const t = pg.title.toLowerCase().replace(/[_-]/g, " ");
       if (!words.every(w => t.includes(w))) continue;
-      if ((pick = usable(pg))) break;
+      const u = usable(pg);
+      if (u) ok.push(u);
     }
+    pick = ok.find(u => u.info.width >= u.info.height * 1.2) || ok[0];
     if (!pick) throw new Error("подходящее свободное фото не найдено");
   }
   const img = await fetch(pick.info.thumburl || pick.info.url, { headers: { "User-Agent": UA } });

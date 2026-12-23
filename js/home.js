@@ -33,7 +33,9 @@
     box.innerHTML = `
       ${heroPosts.map((p, i) => `
         <article class="slide${i === 0 ? " is-active" : ""}" aria-hidden="${i !== 0}">
-          <div class="slide__img${p.slide ? " slide__img--auto" : ""}"><picture>${p.slide ? `<source media="(min-width: 761px)" srcset="${p.slide}">` : ""}<img src="${p.image}" alt="" ${i ? 'loading="lazy"' : ""}></picture></div>
+          ${ST.isPhoto(p)
+            ? `<div class="slide__img slide__img--photo"><img class="ph-bg" src="${p.image}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ""}><img class="ph-fg" src="${p.image}" alt="" ${i ? 'loading="lazy"' : ""}></div>`
+            : `<div class="slide__img${p.slide ? " slide__img--auto" : ""}"><picture>${p.slide ? `<source media="(min-width: 761px)" srcset="${p.slide}">` : ""}<img src="${p.image}" alt="" ${i ? 'loading="lazy"' : ""}></picture></div>`}
           <div class="slide__content">
             <div class="slide__meta">${ST.tagHtml(p.category)}<span>${ST.timeAgo(p.date)}</span><span>${I.clock} ${ST.readTime(p)} мин</span></div>
             <h2 class="slide__title"><a href="${ST.postUrl(p)}">${esc(p.title)}</a></h2>

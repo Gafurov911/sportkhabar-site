@@ -73,6 +73,10 @@
   }
 
   // постоянный адрес статьи (страницы создаёт tools/build.js)
+  // настоящее фото (своё или с Commons), а не градиент и не сгенерированный постер
+  function isPhoto(post) {
+    return /\.(jpe?g|png|webp)$/i.test(post.image || "") && !/-(cover|slide|poster)-[0-9a-f]{8}\.jpg$/.test(post.image);
+  }
   function postUrl(post) { return "news/" + encodeURIComponent(post.id) + ".html"; }
 
   function tagHtml(cat) {
@@ -82,5 +86,5 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
-  window.ST = { TZ, ICONS, CATS, parseDate, timeAgo, formatDate, plural, readTime, esc, postUrl, tagHtml, $, $$ };
+  window.ST = { TZ, ICONS, CATS, parseDate, timeAgo, formatDate, plural, readTime, esc, postUrl, isPhoto, tagHtml, $, $$ };
 })();
