@@ -8,12 +8,9 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 24 декабря
-  { league: "Бокс", title: "Джейк Пол — Думбе, Дубай", at: "2026-12-25T00:00", category: "boxing" },
-  { league: "Бокс", title: "Кэмерон — Майер, Дубай", at: "2026-12-25T00:00", category: "boxing" },
+  // Обновлено 25 декабря
   { league: "ACA 211", title: "Туменов — Вартанян, титул в полусреднем весе", at: "2026-12-25T16:30", category: "mma" },
   { league: "ACA 211", title: "Шлеменко — Эмеев, титул в среднем весе", at: "2026-12-25T16:30", category: "mma" },
-  { league: "ACA 211", title: "Мамадшоев — Барсола, Санкт-Петербург", at: "2026-12-25T16:30", category: "mma" },
   { league: "ALF 1 · грэпплинг", title: "Двалишвили — Пуллас, Тбилиси", at: "2026-12-25", category: "mma" },
   { league: "ALF 1 · грэпплинг", title: "Чимаев — Пейдж, Тбилиси", at: "2026-12-25T20:00", category: "mma" },
   { league: "OCTAGON 94", title: "Атахонов — Рахманжонов, титул в легчайшем весе", at: "2026-12-26", category: "mma" },
@@ -25,6 +22,7 @@ window.EVENTS = [
   { league: "АПЛ", title: "Ман Юнайтед — Ноттингем Форест", at: "2026-12-27T21:30", category: "football" },
   { league: "АПЛ", title: "Кристал Пэлас — Арсенал", at: "2026-12-28T00:00", category: "football" },
   { league: "АПЛ", title: "Тоттенхэм — Брайтон", at: "2026-12-30T00:30", category: "football" },
+  { league: "АПЛ", title: "Халл Сити — Лидс", at: "2026-12-30T00:30", category: "football" },
   { league: "АПЛ", title: "Эвертон — Ман Сити", at: "2026-12-30T01:15", category: "football" },
   { league: "АПЛ", title: "Фулхэм — Арсенал", at: "2026-12-31T00:30", category: "football" },
   { league: "АПЛ", title: "Ман Юнайтед — Сандерленд", at: "2026-12-31T00:30", category: "football" },
