@@ -8,13 +8,7 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 26 декабря
-  { league: "OCTAGON 94", title: "Атахонов — Рахманжонов, титул в легчайшем весе", at: "2026-12-26", category: "mma" },
-  { league: "АПЛ", title: "Астон Вилла — Лидс", at: "2026-12-26T17:30", category: "football" },
-  { league: "АПЛ", title: "Фулхэм — Брайтон", at: "2026-12-26T20:00", category: "football" },
-  { league: "АПЛ", title: "Тоттенхэм — Борнмут", at: "2026-12-26T20:00", category: "football" },
-  { league: "АПЛ", title: "Халл Сити — Ливерпуль", at: "2026-12-26T22:30", category: "football" },
-  { league: "АПЛ", title: "Ньюкасл — Ман Сити", at: "2026-12-27T01:00", category: "football" },
+  // Обновлено 27 декабря
   { league: "АПЛ", title: "Ковентри — Челси", at: "2026-12-27T19:00", category: "football" },
   { league: "АПЛ", title: "Ман Юнайтед — Ноттингем Форест", at: "2026-12-27T21:30", category: "football" },
   { league: "АПЛ", title: "Кристал Пэлас — Арсенал", at: "2026-12-28T00:00", category: "football" },
@@ -36,5 +30,7 @@ window.EVENTS = [
   { league: "Ла Лига", title: "Вильярреал — Севилья", at: "2027-01-03T18:00", category: "football" },
   { league: "АПЛ", title: "Челси — Ньюкасл", at: "2027-01-03T19:00", category: "football" },
   { league: "Ла Лига", title: "Реал Мадрид — Хетафе", at: "2027-01-03T20:15", category: "football" },
-  { league: "АПЛ", title: "Ман Сити — Тоттенхэм", at: "2027-01-03T21:30", category: "football" }
+  { league: "АПЛ", title: "Ман Сити — Тоттенхэм", at: "2027-01-03T21:30", category: "football" },
+  { league: "Ла Лига", title: "Сельта — Депортиво", at: "2027-01-04T01:00", category: "football" },
+  { league: "Ла Лига", title: "Бетис — Алавес", at: "2027-01-05T01:00", category: "football" }
 ];
