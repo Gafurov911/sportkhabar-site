@@ -8,10 +8,8 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 27 декабря
-  { league: "АПЛ", title: "Ковентри — Челси", at: "2026-12-27T19:00", category: "football" },
-  { league: "АПЛ", title: "Ман Юнайтед — Ноттингем Форест", at: "2026-12-27T21:30", category: "football" },
-  { league: "АПЛ", title: "Кристал Пэлас — Арсенал", at: "2026-12-28T00:00", category: "football" },
+  // Обновлено 28 декабря
+  { league: "OKTAGON 100", title: "Йотко — Мурадов, Прага", at: "2026-12-29T22:00", category: "mma" },
   { league: "АПЛ", title: "Тоттенхэм — Брайтон", at: "2026-12-30T00:30", category: "football" },
   { league: "АПЛ", title: "Халл Сити — Лидс", at: "2026-12-30T00:30", category: "football" },
   { league: "АПЛ", title: "Эвертон — Ман Сити", at: "2026-12-30T01:15", category: "football" },
@@ -19,7 +17,7 @@ window.EVENTS = [
   { league: "АПЛ", title: "Ман Юнайтед — Сандерленд", at: "2026-12-31T00:30", category: "football" },
   { league: "АПЛ", title: "Астон Вилла — Ливерпуль", at: "2026-12-31T01:15", category: "football" },
   { league: "АПЛ", title: "Ипсвич — Челси", at: "2026-12-31T01:15", category: "football" },
-  { league: "Super RIZIN 6", title: "Густаво — Асакура, Нагоя", at: "2026-12-31", category: "mma" },
+  { league: "Super RIZIN 6", title: "Шайдуллаев — Акимото, Нагоя", at: "2026-12-31T09:00", category: "mma" },
   { league: "АПЛ", title: "Лидс — Эвертон", at: "2027-01-02T01:00", category: "football" },
   { league: "АПЛ", title: "Брайтон — Ман Юнайтед", at: "2027-01-02T17:30", category: "football" },
   { league: "Ла Лига", title: "Райо Вальекано — Атлетико", at: "2027-01-02T18:00", category: "football" },
