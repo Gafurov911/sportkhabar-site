@@ -8,7 +8,7 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 28 декабря
+  // Обновлено 29 декабря
   { league: "OKTAGON 100", title: "Йотко — Мурадов, Прага", at: "2026-12-29T22:00", category: "mma" },
   { league: "АПЛ", title: "Тоттенхэм — Брайтон", at: "2026-12-30T00:30", category: "football" },
   { league: "АПЛ", title: "Халл Сити — Лидс", at: "2026-12-30T00:30", category: "football" },
@@ -18,6 +18,7 @@ window.EVENTS = [
   { league: "АПЛ", title: "Астон Вилла — Ливерпуль", at: "2026-12-31T01:15", category: "football" },
   { league: "АПЛ", title: "Ипсвич — Челси", at: "2026-12-31T01:15", category: "football" },
   { league: "Super RIZIN 6", title: "Шайдуллаев — Акимото, Нагоя", at: "2026-12-31T09:00", category: "mma" },
+  { league: "U-Next Boxing 8", title: "Иока — Габальо, Токио", at: "2026-12-31T10:00", category: "boxing" },
   { league: "АПЛ", title: "Лидс — Эвертон", at: "2027-01-02T01:00", category: "football" },
   { league: "АПЛ", title: "Брайтон — Ман Юнайтед", at: "2027-01-02T17:30", category: "football" },
   { league: "Ла Лига", title: "Райо Вальекано — Атлетико", at: "2027-01-02T18:00", category: "football" },
