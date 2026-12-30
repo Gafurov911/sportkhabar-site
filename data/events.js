@@ -8,11 +8,8 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 29 декабря
-  { league: "OKTAGON 100", title: "Йотко — Мурадов, Прага", at: "2026-12-29T22:00", category: "mma" },
-  { league: "АПЛ", title: "Тоттенхэм — Брайтон", at: "2026-12-30T00:30", category: "football" },
-  { league: "АПЛ", title: "Халл Сити — Лидс", at: "2026-12-30T00:30", category: "football" },
-  { league: "АПЛ", title: "Эвертон — Ман Сити", at: "2026-12-30T01:15", category: "football" },
+  // Обновлено 30 декабря
+  { league: "HYPE Armenia", title: "Царукян — Чикадзе, Ереван", at: "2026-12-30T20:00", category: "mma" },
   { league: "АПЛ", title: "Фулхэм — Арсенал", at: "2026-12-31T00:30", category: "football" },
   { league: "АПЛ", title: "Ман Юнайтед — Сандерленд", at: "2026-12-31T00:30", category: "football" },
   { league: "АПЛ", title: "Астон Вилла — Ливерпуль", at: "2026-12-31T01:15", category: "football" },
@@ -31,5 +28,12 @@ window.EVENTS = [
   { league: "Ла Лига", title: "Реал Мадрид — Хетафе", at: "2027-01-03T20:15", category: "football" },
   { league: "АПЛ", title: "Ман Сити — Тоттенхэм", at: "2027-01-03T21:30", category: "football" },
   { league: "Ла Лига", title: "Сельта — Депортиво", at: "2027-01-04T01:00", category: "football" },
-  { league: "Ла Лига", title: "Бетис — Алавес", at: "2027-01-05T01:00", category: "football" }
+  { league: "Ла Лига", title: "Бетис — Алавес", at: "2027-01-05T01:00", category: "football" },
+  { league: "АПЛ", title: "Арсенал — Брентфорд", at: "2027-01-06T00:30", category: "football" },
+  { league: "АПЛ", title: "Эвертон — Астон Вилла", at: "2027-01-06T00:30", category: "football" },
+  { league: "АПЛ", title: "Сандерленд — Ливерпуль", at: "2027-01-06T01:15", category: "football" },
+  { league: "АПЛ", title: "Кристал Пэлас — Челси", at: "2027-01-07T00:30", category: "football" },
+  { league: "АПЛ", title: "Фулхэм — Тоттенхэм", at: "2027-01-07T00:30", category: "football" },
+  { league: "АПЛ", title: "Лидс — Ман Сити", at: "2027-01-07T01:15", category: "football" },
+  { league: "АПЛ", title: "Ман Юнайтед — Ньюкасл", at: "2027-01-08T01:00", category: "football" }
 ];
