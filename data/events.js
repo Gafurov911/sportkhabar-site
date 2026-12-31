@@ -8,14 +8,7 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 30 декабря
-  { league: "HYPE Armenia", title: "Царукян — Чикадзе, Ереван", at: "2026-12-30T20:00", category: "mma" },
-  { league: "АПЛ", title: "Фулхэм — Арсенал", at: "2026-12-31T00:30", category: "football" },
-  { league: "АПЛ", title: "Ман Юнайтед — Сандерленд", at: "2026-12-31T00:30", category: "football" },
-  { league: "АПЛ", title: "Астон Вилла — Ливерпуль", at: "2026-12-31T01:15", category: "football" },
-  { league: "АПЛ", title: "Ипсвич — Челси", at: "2026-12-31T01:15", category: "football" },
-  { league: "Super RIZIN 6", title: "Шайдуллаев — Акимото, Нагоя", at: "2026-12-31T09:00", category: "mma" },
-  { league: "U-Next Boxing 8", title: "Иока — Габальо, Токио", at: "2026-12-31T10:00", category: "boxing" },
+  // Обновлено 31 декабря
   { league: "АПЛ", title: "Лидс — Эвертон", at: "2027-01-02T01:00", category: "football" },
   { league: "АПЛ", title: "Брайтон — Ман Юнайтед", at: "2027-01-02T17:30", category: "football" },
   { league: "Ла Лига", title: "Райо Вальекано — Атлетико", at: "2027-01-02T18:00", category: "football" },
@@ -35,5 +28,11 @@ window.EVENTS = [
   { league: "АПЛ", title: "Кристал Пэлас — Челси", at: "2027-01-07T00:30", category: "football" },
   { league: "АПЛ", title: "Фулхэм — Тоттенхэм", at: "2027-01-07T00:30", category: "football" },
   { league: "АПЛ", title: "Лидс — Ман Сити", at: "2027-01-07T01:15", category: "football" },
-  { league: "АПЛ", title: "Ман Юнайтед — Ньюкасл", at: "2027-01-08T01:00", category: "football" }
+  { league: "АПЛ", title: "Ман Юнайтед — Ньюкасл", at: "2027-01-08T01:00", category: "football" },
+  { league: "Кубок Англии", title: "Брэдфорд — Арсенал", at: "2027-01-09T00:45", category: "football" },
+  { league: "Кубок Англии", title: "Ноттингем Форест — Ливерпуль", at: "2027-01-09T22:15", category: "football" },
+  { league: "Кубок Англии", title: "Эксетер — Ман Сити", at: "2027-01-10T01:00", category: "football" },
+  { league: "Ла Лига", title: "Реал Мадрид — Леванте", at: "2027-01-10T01:00", category: "football" },
+  { league: "Кубок Англии", title: "Челси — Ман Юнайтед", at: "2027-01-10T21:30", category: "football" },
+  { league: "Ла Лига", title: "Осасуна — Барселона", at: "2027-01-11T01:00", category: "football" }
 ];
