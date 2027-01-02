@@ -8,8 +8,7 @@
    ========================================================================== */
 
 window.EVENTS = [
-  // Обновлено 1 января
-  { league: "АПЛ", title: "Лидс — Эвертон", at: "2027-01-02T01:00", category: "football" },
+  // Обновлено 2 января
   { league: "АПЛ", title: "Брайтон — Ман Юнайтед", at: "2027-01-02T17:30", category: "football" },
   { league: "Ла Лига", title: "Райо Вальекано — Атлетико", at: "2027-01-02T18:00", category: "football" },
   { league: "АПЛ", title: "Арсенал — Ипсвич", at: "2027-01-02T20:00", category: "football" },
@@ -31,8 +30,11 @@ window.EVENTS = [
   { league: "АПЛ", title: "Ман Юнайтед — Ньюкасл", at: "2027-01-08T01:00", category: "football" },
   { league: "Кубок Англии", title: "Брэдфорд — Арсенал", at: "2027-01-09T00:45", category: "football" },
   { league: "Кубок Англии", title: "Ноттингем Форест — Ливерпуль", at: "2027-01-09T22:15", category: "football" },
+  { league: "Бокс · WBA/WBO", title: "Серрано — Фалзон", at: "2027-01-10", category: "boxing" },
   { league: "Кубок Англии", title: "Эксетер — Ман Сити", at: "2027-01-10T01:00", category: "football" },
   { league: "Ла Лига", title: "Реал Мадрид — Леванте", at: "2027-01-10T01:00", category: "football" },
   { league: "Кубок Англии", title: "Челси — Ман Юнайтед", at: "2027-01-10T21:30", category: "football" },
-  { league: "Ла Лига", title: "Осасуна — Барселона", at: "2027-01-11T01:00", category: "football" }
+  { league: "Ла Лига", title: "Осасуна — Барселона", at: "2027-01-11T01:00", category: "football" },
+  { league: "Бокс · WBC/WBA/WBO", title: "Ивата — Сантьяго", at: "2027-01-11T13:00", category: "boxing" },
+  { league: "UFC Dallas", title: "Я. Родригес — Гарсия", at: "2027-01-17T06:00", category: "mma" }
 ];
